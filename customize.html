@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customise your invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.ed{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:30px;padding:30px 0 60px}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:90px}
+.form h3{font:600 15px 'Cinzel',serif;letter-spacing:.12em;color:var(--maroon);margin:18px 0 8px}
+.form h3:first-child{margin-top:0}
+label{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+.form input,.form textarea,.form select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:17px 'Cormorant Garamond',serif;background:#fffdf9}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.evrow{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:8px;position:relative}
+.evrow .x{position:absolute;top:6px;right:8px;border:0;background:none;cursor:pointer;color:var(--muted);font-size:18px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.themes button{border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;padding:0;background:none}
+.themes button.on{border-color:var(--maroon)}
+.themes img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.themes span{display:block;font:500 12px 'Cinzel',serif;padding:4px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;justify-content:center;flex-wrap:wrap}
+.tabs button{padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px 'Cinzel',serif;cursor:pointer}
+.tabs button.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+.screen{width:min(360px,86vw);aspect-ratio:9/16;border-radius:30px;overflow:hidden;border:9px solid #1d1416;box-shadow:0 30px 70px rgba(74,15,28,.28);background:#000}
+.screen iframe,.screen canvas{width:100%;height:100%;border:0;display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.note{font-size:15px;color:var(--muted);text-align:center;max-width:420px}
+.prog{width:min(360px,86vw);height:8px;border-radius:8px;background:var(--line);overflow:hidden;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--maroon)}
+@media(max-width:900px){.ed{grid-template-columns:1fr}.form{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html"><i>✉</i><span class="brand">Shubh Lekh</span></a>
+  <a class="btn btn-o" href="index.html#designs">← All designs</a>
+</div></header>
+
+<div class="wrap ed">
+  <form class="form" id="f" onsubmit="return false">
+    <h3>1 · Choose design</h3>
+    <div class="themes" id="themes"></div>
+    <h3>2 · Couple</h3>
+    <div class="row"><div><label>Groom's name</label><input name="groom"></div><div><label>Bride's name</label><input name="bride"></div></div>
+    <div class="row"><div><label>Wedding date</label><input type="date" name="date"></div><div><label>Time</label><input type="time" name="time"></div></div>
+    <label>Blessing line</label><input name="blessing">
+    <label>Family line</label><textarea name="family" rows="2"></textarea>
+    <label>Invitation line</label><input name="invite">
+    <h3>3 · Venue</h3>
+    <label>Venue name</label><input name="venue">
+    <label>City / State</label><input name="city">
+    <label>Google Maps link (optional)</label><input name="map" placeholder="https://maps.app.goo.gl/…">
+    <h3>4 · Events</h3>
+    <div id="evs"></div>
+    <button type="button" class="btn btn-o" style="margin-top:10px;font-size:12px" id="addEv">+ Add event</button>
+    <h3>5 · Extras</h3>
+    <label>Your story / message</label><textarea name="story" rows="3"></textarea>
+    <label>RSVP WhatsApp number (with country code)</label><input name="phone" placeholder="91 98xxxxxxxx">
+  </form>
+
+  <div>
+    <div class="tabs" id="tabs">
+      <button data-t="website" class="on">🌐 Website</button><button data-t="video">🎬 Video</button><button data-t="pdf">📄 PDF</button>
+    </div>
+    <div class="stage">
+      <div class="screen" id="scr"><iframe id="frame" title="Website preview"></iframe><canvas id="cv" width="540" height="960" style="display:none"></canvas></div>
+      <div class="prog" id="prog"><i></i></div>
+      <div class="actions" id="acts"></div>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/render.js"></script>
+<script>
+document.querySelectorAll('.brand').forEach(e => e.textContent = STORE.name);
+const qs = new URLSearchParams(location.search);
+const saved = JSON.parse(localStorage.getItem('invite-draft') || 'null');
+let D = saved || JSON.parse(JSON.stringify(SAMPLE));
+if (qs.get('theme')) D.theme = qs.get('theme');
+let tab = qs.get('format') === 'combo' ? 'website' : (qs.get('format') || 'website');
+const f = document.getElementById('f');
+
+// theme picker
+const tEl = document.getElementById('themes');
+Object.values(THEMES).forEach(th => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.id = th.id;
+  b.innerHTML = `<img src="assets/${th.id}.png" alt=""><span>${th.name}</span>`;
+  b.onclick = () => { D.theme = th.id; changed(); };
+  tEl.appendChild(b);
+});
+
+// fields
+['groom', 'bride', 'date', 'time', 'blessing', 'family', 'invite', 'venue', 'city', 'map', 'story', 'phone'].forEach(k => {
+  f[k].value = D[k] || '';
+  f[k].addEventListener('input', () => { D[k] = f[k].value; changed(); });
+});
+function drawEvents() {
+  const box = document.getElementById('evs'); box.innerHTML = '';
+  D.events.forEach((e, i) => {
+    const r = document.createElement('div'); r.className = 'evrow';
+    r.innerHTML = `<button type="button" class="x" title="Remove">×</button>
+      <input data-k="name" placeholder="Event name" value="${esc(e.name)}">
+      <div class="row" style="margin-top:6px"><input type="date" data-k="date" value="${esc(e.date)}"><input type="time" data-k="time" value="${esc(e.time)}"></div>
+      <input data-k="place" placeholder="Place" style="margin-top:6px" value="${esc(e.place)}">`;
+    r.querySelectorAll('input').forEach(inp => inp.oninput = () => { e[inp.dataset.k] = inp.value; changed(); });
+    r.querySelector('.x').onclick = () => { D.events.splice(i, 1); drawEvents(); changed(); };
+    box.appendChild(r);
+  });
+  document.getElementById('addEv').style.display = D.events.length >= 6 ? 'none' : '';
+}
+document.getElementById('addEv').onclick = () => { D.events.push({ name: '', date: D.date, time: '', place: '' }); drawEvents(); };
+drawEvents();
+
+// preview
+const frame = document.getElementById('frame'), cv = document.getElementById('cv'), cx = cv.getContext('2d');
+frame.src = 'invite.html?preview=1#' + encodeData(D);
+let pdfPage = 1, playT0 = performance.now(), busy = false;
+
+function changed() {
+  localStorage.setItem('invite-draft', JSON.stringify(D));
+  tEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === D.theme));
+  frame.contentWindow && frame.contentWindow.postMessage({ type: 'invite-data', data: D }, '*');
+  if (tab === 'pdf') drawPdf();
+}
+function drawPdf() { cx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); drawPdfPage(cx, THEMES[D.theme], D, pdfPage); }
+
+(function loop() {
+  if (tab === 'video' && !busy) {
+    const t = ((performance.now() - playT0) / 1000) % (VIDEO_SECONDS + 1);
+    cx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    drawVideoFrame(cx, THEMES[D.theme], D, t);
+  }
+  requestAnimationFrame(loop);
+})();
+
+const acts = document.getElementById('acts'), note = document.getElementById('note');
+const prog = document.getElementById('prog');
+function canvaBtn() { const u = THEMES[D.theme].canva; return u ? `<a class="btn btn-o" href="${u}" target="_blank">Edit in Canva</a>` : ''; }
+function setTab(t) {
+  tab = t;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  frame.style.display = t === 'website' ? '' : 'none'; cv.style.display = t === 'website' ? 'none' : '';
+  prog.style.display = 'none';
+  if (t === 'website') {
+    acts.innerHTML = `<button class="btn btn-p" id="copy">Copy my invite link</button><button class="btn btn-o" id="open">Open full site</button>`;
+    note.textContent = 'Your personalised wedding website. Share the link on WhatsApp — guests tap to open, see every event and RSVP.';
+    const link = () => new URL('invite.html#' + encodeData(D), location.href).href;
+    document.getElementById('copy').onclick = async e => { try { await navigator.clipboard.writeText(link()); e.target.textContent = 'Copied ✓'; } catch (_) { prompt('Copy your link:', link()); } };
+    document.getElementById('open').onclick = () => window.open(link(), '_blank');
+  } else if (t === 'video') {
+    playT0 = performance.now();
+    acts.innerHTML = `<button class="btn btn-p" id="rec">Download video (${VIDEO_SECONDS}s)</button>${canvaBtn()}`;
+    note.textContent = 'A 22-second animated invite with music, 720×1280 — ready for WhatsApp status & Instagram. Keep this tab open while it records.';
+    document.getElementById('rec').onclick = async e => {
+      const b = e.target; b.disabled = true; busy = true; prog.style.display = 'block';
+      try {
+        const { blob, ext } = await recordVideo(D, p => { prog.firstElementChild.style.width = p * 100 + '%'; b.textContent = `Recording… ${Math.round(p * 100)}%`; });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${D.groom}-weds-${D.bride}-invite.${ext}`.replace(/\s+/g, '-'); a.click();
+        b.textContent = 'Downloaded ✓ — record again';
+      } catch (err) { b.textContent = 'Recording failed — try Chrome'; console.error(err); }
+      b.disabled = false; busy = false; playT0 = performance.now();
+    };
+  } else {
+    pdfPage = 1; drawPdf();
+    acts.innerHTML = `<button class="btn btn-o" id="pg">Show page 2</button><button class="btn btn-p" id="dl">Download PDF</button>${canvaBtn()}`;
+    note.textContent = 'Two-page, phone-friendly PDF: the invitation and your events.';
+    document.getElementById('pg').onclick = e => { pdfPage = pdfPage === 1 ? 2 : 1; e.target.textContent = 'Show page ' + (pdfPage === 1 ? 2 : 1); drawPdf(); };
+    document.getElementById('dl').onclick = async e => { e.target.textContent = 'Preparing…'; await exportPDF(D); e.target.textContent = 'Downloaded ✓'; };
+  }
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+loadFonts().then(() => { setTab(tab); changed(); });
+</script>
+</body>
+</html>

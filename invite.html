@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--text);background:var(--bg1);overflow-x:hidden;font-size:19px;line-height:1.5}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 22px}
+.sec{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 0}
+.script{font-family:'Great Vibes',cursive;color:var(--accent);text-shadow:0 0 24px color-mix(in srgb,var(--accent) 50%,transparent)}
+.caps{font-family:'Cinzel',serif;letter-spacing:.22em;font-size:14px;color:var(--primary);text-transform:uppercase}
+.deva{font-family:'Tiro Devanagari Hindi',serif;color:var(--accent);font-size:22px}
+.names{font-size:clamp(64px,18vw,104px);line-height:1}
+.weds{font-style:italic;font-size:26px;margin:6px 0}
+.div{width:220px;height:14px;margin:22px auto;background:linear-gradient(var(--primary),var(--primary)) center/100% 1.5px no-repeat;position:relative}
+.div:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;background:var(--primary);transform:translate(-50%,-50%) rotate(45deg)}
+.panel{background:color-mix(in srgb,var(--bg1) 72%,transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);border-radius:22px;padding:30px 24px;width:100%}
+.ev{margin:14px 0;padding:22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--primary) 50%,transparent);background:color-mix(in srgb,var(--bg2) 70%,transparent);width:100%}
+.ev h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:46px;color:var(--accent);line-height:1.1}
+.ev p{opacity:.92}
+.cd{display:flex;gap:12px;justify-content:center;margin-top:18px}
+.cd div{width:76px;padding:12px 0;border-radius:14px;border:1px solid var(--primary);background:color-mix(in srgb,var(--bg1) 70%,transparent)}
+.cd b{display:block;font:600 32px 'Cinzel',serif;color:var(--accent)}
+.cd span{font:12px 'Cinzel',serif;letter-spacing:.15em}
+.btn{display:inline-block;margin-top:18px;padding:13px 28px;border-radius:999px;background:var(--primary);color:var(--bg1);font:600 14px 'Cinzel',serif;letter-spacing:.1em;border:0;cursor:pointer;text-decoration:none}
+input,select{width:100%;padding:13px 14px;margin:7px 0;border-radius:12px;border:1px solid color-mix(in srgb,var(--primary) 60%,transparent);background:color-mix(in srgb,var(--bg1) 60%,white 6%);color:var(--text);font:18px 'Cormorant Garamond',serif}
+.reveal{opacity:0;transform:translateY(40px) scale(.98);transition:1.1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.shimmer{background:linear-gradient(100deg,var(--accent) 30%,#fff 50%,var(--accent) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+/* cover with opening doors */
+#cover{position:fixed;inset:0;z-index:10;perspective:1600px;cursor:pointer}
+.door{position:absolute;top:0;width:50%;height:100%;background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg1));border:2px solid var(--primary);transition:transform 1.8s cubic-bezier(.6,.05,.3,1);box-shadow:inset 0 0 0 14px var(--bg1),inset 0 0 0 16px var(--primary)}
+.door.l{left:0;transform-origin:left center}.door.r{right:0;transform-origin:right center}
+.door:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--primary);box-shadow:0 0 18px var(--accent)}
+.door.l:after{right:26px}.door.r:after{left:26px}
+#cover.open .l{transform:rotateY(-105deg)}#cover.open .r{transform:rotateY(105deg)}
+.cover-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .6s;padding:20px}
+#cover.open .cover-c{opacity:0}
+.tap{margin-top:28px;padding:12px 30px;border-radius:999px;border:1.5px solid var(--primary);color:var(--accent);font:600 14px 'Cinzel',serif;letter-spacing:.18em;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--primary) 0%,transparent),0 0 30px color-mix(in srgb,var(--accent) 50%,transparent)}}
+#music{position:fixed;right:16px;bottom:16px;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--primary);background:var(--bg1);color:var(--accent);font-size:20px;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="cover">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="cover-c">
+    <div class="caps">You are invited</div>
+    <div class="script names" style="font-size:clamp(54px,15vw,90px);margin-top:16px" id="cNames"></div>
+    <div class="caps" style="margin-top:12px;color:var(--text)" id="cDate"></div>
+    <div class="tap">TAP TO OPEN</div>
+  </div>
+</div>
+<button id="music" aria-label="Toggle music">♫</button>
+
+<main id="app"></main>
+
+<script src="js/themes.js"></script>
+<script src="js/render.js"></script>
+<script>
+const qs = new URLSearchParams(location.search);
+let D = decodeData(location.hash.slice(1)) || { ...SAMPLE, theme: qs.get('demo') || 'royal' };
+let TH = THEMES[D.theme] || THEMES.royal;
+
+function applyTheme() {
+  TH = THEMES[D.theme] || THEMES.royal;
+  const r = document.documentElement.style;
+  ['bg1', 'bg2', 'primary', 'accent', 'text'].forEach(k => r.setProperty('--' + k, TH[k]));
+  document.title = `${D.groom} weds ${D.bride}`;
+}
+
+function build() {
+  applyTheme();
+  const cN = document.getElementById('cNames'), cD = document.getElementById('cDate');
+  if (cN) cN.textContent = `${D.groom} & ${D.bride}`;
+  if (cD) cD.textContent = fmtDate(D.date, { day: 'numeric', month: 'long', year: 'numeric' });
+  const evs = (D.events || []).filter(e => e.name);
+  const mapQ = D.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.venue + ', ' + D.city)}`;
+  document.getElementById('app').innerHTML = `
+  <section class="sec">
+    <div class="deva reveal">${esc(D.blessing)}</div>
+    <div class="div reveal"></div>
+    <div class="caps reveal">Together with their families</div>
+    <div class="script names reveal" style="margin-top:18px">${esc(D.groom)}</div>
+    <div class="weds reveal">weds</div>
+    <div class="script names reveal">${esc(D.bride)}</div>
+    <div class="div reveal"></div>
+    <div class="caps reveal shimmer" style="font-size:18px">${esc(fmtDate(D.date))}</div>
+    <div class="reveal" style="margin-top:8px;font-style:italic">${esc(D.venue)}, ${esc(D.city)}</div>
+  </section>
+  <section class="sec"><div class="panel reveal">
+    <div class="caps">With blessings</div><div class="div"></div>
+    <p style="font-style:italic;font-size:22px">${esc(D.family)}</p>
+    <p style="margin-top:16px">${esc(D.invite)}</p>
+    <div class="script" style="font-size:58px;margin-top:10px">${esc(D.groom)} &amp; ${esc(D.bride)}</div>
+  </div></section>
+  <section class="sec">
+    <div class="caps reveal">A journey of celebration</div>
+    <div class="script reveal" style="font-size:54px">Mark your calendars</div>
+    ${evs.map(e => `<div class="ev reveal"><h3>${esc(e.name)}</h3>
+      <p class="caps" style="color:var(--text);letter-spacing:.12em">${esc(fmtDate(e.date, { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }))}</p>
+      <p>${esc(fmtTime(e.time))}${e.place ? ' · ' + esc(e.place) : ''}</p></div>`).join('')}
+  </section>
+  ${D.story ? `<section class="sec"><div class="panel reveal"><div class="caps">Meet the bride & groom</div><div class="div"></div><p style="font-size:22px;font-style:italic">${esc(D.story)}</p></div></section>` : ''}
+  <section class="sec"><div class="panel reveal">
+    <div class="caps">The venue</div><div class="div"></div>
+    <div class="script" style="font-size:50px">${esc(D.venue)}</div><p>${esc(D.city)}</p>
+    <a class="btn" href="${esc(mapQ)}" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div></section>
+  <section class="sec">
+    <div class="caps reveal">The countdown</div>
+    <div class="script reveal" style="font-size:50px">to forever begins</div>
+    <div class="cd reveal" id="cd"></div>
+  </section>
+  <section class="sec"><div class="panel reveal">
+    <div class="caps">Kindly RSVP</div><div class="div"></div>
+    <form id="rsvp">
+      <input name="n" placeholder="Your name" required>
+      <select name="e"><option>All events</option>${evs.map(e => `<option>${esc(e.name)}</option>`).join('')}</select>
+      <select name="c">${Array.from({ length: 20 }, (_, i) => `<option>${i + 1} ${i ? 'guests' : 'guest'}</option>`).join('')}</select>
+      <button class="btn" type="submit">Send via WhatsApp</button>
+    </form>
+  </div></section>
+  <section class="sec" style="min-height:60vh">
+    <div class="caps reveal">Looking forward to seeing you</div>
+    <div class="script names reveal" style="font-size:64px;margin-top:10px">${esc(D.groom)} &amp; ${esc(D.bride)}</div>
+  </section>`;
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.getElementById('rsvp').onsubmit = ev => {
+    ev.preventDefault(); const f = ev.target;
+    const msg = `Hi! ${f.n.value} here — joyfully confirming for ${D.groom} & ${D.bride}'s wedding. Event: ${f.e.value}, ${f.c.value}.`;
+    const ph = (D.phone || STORE.whatsapp).replace(/\D/g, '');
+    window.open(`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+  tick();
+}
+
+function tick() {
+  const el = document.getElementById('cd'); if (!el) return;
+  let s = Math.max(0, (new Date(D.date + 'T' + (D.time || '00:00')) - Date.now()) / 1000 | 0);
+  const v = [s / 86400 | 0, s % 86400 / 3600 | 0, s % 3600 / 60 | 0, s % 60];
+  el.innerHTML = ['Days', 'Hours', 'Mins', 'Secs'].map((l, i) => `<div><b>${v[i]}</b><span>${l}</span></div>`).join('');
+}
+setInterval(tick, 1000);
+
+// animated realistic background (same art as the video)
+const cv = document.getElementById('bg'), c = cv.getContext('2d');
+function resize() { const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+addEventListener('resize', resize); resize();
+const t0 = performance.now();
+(function loop() {
+  const t = (performance.now() - t0) / 1000;
+  const s = Math.max(cv.width / W, cv.height / H);
+  c.setTransform(s, 0, 0, s, (cv.width - W * s) / 2, (cv.height - H * s) / 2);
+  drawDecor(c, TH, t);
+  requestAnimationFrame(loop);
+})();
+
+// cover + music
+let ac, playing = false;
+function startMusic() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  const g = ac.createGain(); g.gain.value = .8; g.connect(ac.destination);
+  const loop = () => { if (ac.state !== 'closed') { scheduleMusic(ac, g, ac.currentTime + .05, 30); } };
+  loop(); setInterval(loop, 30000); playing = true;
+}
+const cover = document.getElementById('cover'), mbtn = document.getElementById('music');
+if (qs.get('preview') === '1') cover.remove();
+cover.onclick = () => {
+  cover.classList.add('open'); setTimeout(() => cover.remove(), 1900);
+  try { startMusic(); mbtn.style.display = 'block'; } catch (e) {}
+};
+mbtn.onclick = () => { if (!ac) return; playing ? ac.suspend() : ac.resume(); playing = !playing; mbtn.style.opacity = playing ? 1 : .5; };
+
+// live updates from the editor
+addEventListener('message', e => { if (e.data && e.data.type === 'invite-data') { D = e.data.data; build(); document.querySelectorAll('.reveal').forEach(r => r.classList.add('in')); } });
+build();
+</script>
+</body>
+</html>
