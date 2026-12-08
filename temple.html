@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/temple-hero.jpg">
+<style>
+:root{--gold:#e3c36f;--gold2:#f6dc93;--cream:#fbeed2;--muted:#e8d3a8;--maroon:#561020;--deep:#2c050c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1d0308;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.55;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+.app{max-width:520px;margin:0 auto;position:relative;background:var(--maroon);box-shadow:0 0 80px rgba(0,0,0,.6);overflow:hidden}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.caps{font-family:'Cinzel',serif;letter-spacing:.28em;font-size:12.5px;text-transform:uppercase;color:var(--gold)}
+.gold{background:linear-gradient(180deg,#fff0c2 0%,#e3c36f 50%,#b88a35 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shine{position:relative}
+.shine:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
+
+/* ===== Temple doors ===== */
+#gate{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;background:#1d0308;perspective:1600px}
+#gate .stage{position:relative;width:100%;max-width:520px;height:100%;overflow:hidden;cursor:pointer;background:url(assets/temple-hero.jpg) center 40%/cover}
+#gate .glow{position:absolute;left:50%;top:45%;width:20px;height:20px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#fff6dc 0,rgba(255,214,120,.85) 30%,rgba(255,180,60,0) 70%);opacity:0;transition:width 2.2s ease-out,height 2.2s ease-out,opacity 2.2s}
+#gate.open .glow{width:260vmax;height:260vmax;opacity:.9}
+.door{position:absolute;top:0;width:50%;height:100%;transition:transform 2.2s cubic-bezier(.6,0,.2,1),filter 2.2s;transform-style:preserve-3d}
+.door canvas{width:100%;height:100%;display:block}
+.dl{left:0;transform-origin:0 50%}.dr{right:0;transform-origin:100% 50%}
+#gate.open .dl{transform:rotateY(-100deg);filter:brightness(.45)}
+#gate.open .dr{transform:rotateY(100deg);filter:brightness(.45)}
+.lintel{position:absolute;left:0;right:0;top:0;height:58px;z-index:3;background:linear-gradient(#3a0710,#5e1222);border-bottom:4px solid #d9b45a;
+  background-image:radial-gradient(circle at 50% 50%,#d9b45a 0 7px,transparent 8px),linear-gradient(#3a0710,#5e1222);background-size:44px 58px,100% 100%;transition:opacity 1s 1.2s}
+.hang{position:absolute;top:30px;z-index:3;transform-origin:50% 0;animation:swing 3s ease-in-out infinite alternate;transition:opacity 1s 1.4s}
+.hang.b{width:21%}.hang.j{width:13%;top:40px;animation-duration:3.6s}
+#gate.open .hang,#gate.open .lintel{opacity:0}
+#gate.open .hang{animation-duration:.6s}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.gtxt{position:absolute;left:0;right:0;bottom:12%;z-index:3;text-align:center;transition:opacity .5s}
+.gtxt .deva{font-size:22px}
+.tapb{display:inline-block;margin-top:14px;padding:11px 26px;border-radius:999px;background:rgba(44,5,12,.7);backdrop-filter:blur(6px);border:1px solid var(--gold);animation:pulse 2.2s infinite}
+#gate.open .gtxt{opacity:0}
+#gate.gone{opacity:0;transition:opacity 1s;pointer-events:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(227,195,111,.45)}70%{box-shadow:0 0 0 12px rgba(227,195,111,0)}}
+
+/* ===== Hero ===== */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;text-align:center}
+.hero .img{position:absolute;inset:-4%;background:url(assets/temple-hero.jpg) center 40%/cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateY(-2%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,6,12,.15) 0%,rgba(40,6,12,0) 40%,rgba(40,6,12,.85) 100%);z-index:1}
+.leaf{position:absolute;bottom:-3%;width:46%;z-index:2;pointer-events:none;animation:sway 5s ease-in-out infinite alternate}
+.leaf.l{left:-14%;transform-origin:0 100%}.leaf.r{right:-14%;transform-origin:100% 100%;animation-delay:-2s}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.jas{position:absolute;top:-6%;width:13%;z-index:2;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite alternate}
+.hero .txt{position:absolute;left:0;right:0;bottom:6%;z-index:3;padding:0 20px}
+.hero .names{font-size:clamp(58px,17vw,90px);line-height:1;filter:drop-shadow(0 4px 18px rgba(0,0,0,.55))}
+.hero .and{font-style:italic;font-size:24px;margin:2px 0}
+.scroll{margin-top:18px;font:italic 16px 'Cormorant Garamond';opacity:.9}
+.scroll i{display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== Maroon sections ===== */
+.wall{position:relative;padding:70px 40px 80px;text-align:center;
+  background:radial-gradient(circle,rgba(227,195,111,.08) 2px,transparent 3px) 0 0/40px 40px,radial-gradient(ellipse at 50% 30%,#7d1a2a 0,#561020 50%,#2c050c 100%)}
+.wall:before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(227,195,111,.7);outline:1px solid rgba(227,195,111,.3);outline-offset:-8px;pointer-events:none}
+.sec{position:relative;padding:36px 0}
+.gopuram{width:92%;margin:-10px auto 6px;display:block;filter:drop-shadow(0 12px 30px rgba(0,0,0,.45))}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto;color:var(--gold);font-size:18px}
+.orn:before,.orn:after{content:"";height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn:after{transform:scaleX(-1)}
+.big{font-size:clamp(52px,15vw,74px);line-height:1.08;margin:6px 0}
+.deva{font-family:'Tiro Devanagari Hindi',serif;color:var(--gold);font-size:20px}
+.muted{color:var(--muted);font-style:italic}
+p{font-size:20px}
+.lamp{position:absolute;top:110px;width:58px;pointer-events:none;filter:drop-shadow(0 0 18px rgba(255,190,80,.55));animation:flick 2.4s ease-in-out infinite alternate}
+.lamp.l{left:-12px}.lamp.r{right:-12px}
+@keyframes flick{0%{filter:drop-shadow(0 0 12px rgba(255,190,80,.4))}100%{filter:drop-shadow(0 0 26px rgba(255,200,90,.8))}}
+.bell{position:absolute;top:-70px;width:52px;transform-origin:50% 0;animation:swing 2.8s ease-in-out infinite alternate;pointer-events:none}
+.bell.l{left:4px}.bell.r{right:4px;animation-delay:-1.4s}
+
+.rv{opacity:0;filter:blur(8px);transform:translateY(26px);transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;filter:none;transform:none}
+.rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}.rv.d4{transition-delay:.6s}
+
+.scratch{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.sc{position:relative;width:96px;height:124px;border-radius:48px 48px 12px 12px;background:#3a0710;border:1.5px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden}
+.sc b{font:600 40px 'Cormorant Garamond';color:var(--gold2);line-height:1}
+.sc small{font:11px 'Cinzel';letter-spacing:.2em;color:var(--gold);margin-top:6px}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s}
+.sc canvas.done{opacity:0;pointer-events:none}
+.hint{font:italic 16px 'Cormorant Garamond';color:var(--muted);margin-top:12px}
+
+.ev{position:relative;margin:26px auto;padding:50px 26px 30px;max-width:320px;background:linear-gradient(rgba(60,8,18,.92),rgba(40,5,12,.92));border:1.5px solid var(--gold);border-radius:170px 170px 16px 16px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.ev:before{content:"";position:absolute;inset:8px;border:1px solid rgba(227,195,111,.35);border-radius:160px 160px 10px 10px;pointer-events:none}
+.ev .n{font-size:44px;line-height:1.1}
+.ev .d{font:600 13px 'Cinzel';letter-spacing:.18em;color:var(--cream);margin-top:8px}
+
+.cd{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.cd div{width:74px;padding:12px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.cd b{display:block;font:300 36px 'Cormorant Garamond';color:var(--gold2)}
+.cd span{font:10px 'Cinzel';letter-spacing:.2em;color:var(--gold)}
+.btn{display:inline-block;margin-top:18px;padding:13px 30px;border-radius:999px;background:linear-gradient(100deg,#b88a35,#f6dc93,#b88a35);color:#3a0710;font:600 12.5px 'Cinzel';letter-spacing:.2em;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+input,select{width:100%;padding:13px 14px;margin:6px 0;border:1px solid rgba(227,195,111,.55);border-radius:12px;background:rgba(30,3,8,.55);font:18px 'Cormorant Garamond';color:var(--cream)}
+input::placeholder{color:rgba(232,211,168,.6)}
+.closing{position:relative;height:84svh;min-height:540px;overflow:hidden;text-align:center}
+.closing .img{position:absolute;inset:0;background:url(assets/temple-hero.jpg) center 30%/cover;filter:brightness(.7)}
+.closing .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(40,6,12,.55),rgba(40,6,12,.15));z-index:2}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+#music{position:fixed;right:16px;bottom:16px;z-index:45;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(44,5,12,.85);color:var(--gold);font-size:18px;cursor:pointer;display:none}
+#music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body class="locked">
+<div id="gate"><div class="stage" id="stage">
+  <div class="glow"></div>
+  <div class="door dl"><canvas id="dL"></canvas></div><div class="door dr"><canvas id="dR"></canvas></div>
+  <div class="lintel"></div>
+  <img class="hang b" src="assets/temple-bells.webp" style="left:9%" alt="">
+  <img class="hang b" src="assets/temple-bells.webp" style="right:9%;animation-delay:-1.5s" alt="">
+  <img class="hang j" src="assets/temple-jasmine.webp" style="left:33%;animation-delay:-.7s" alt="">
+  <img class="hang j" src="assets/temple-jasmine.webp" style="right:33%;animation-delay:-2.1s" alt="">
+  <div class="gtxt"><div class="deva" id="gBless"></div><div class="tapb caps" style="color:var(--gold2)">Tap to open the doors</div></div>
+</div></div>
+<canvas id="fx"></canvas>
+<button id="music" aria-label="Music">♫</button>
+<div class="app" id="app"></div>
+
+<script src="js/themes.js"></script>
+<script src="js/render.js"></script>
+<script>
+const qs = new URLSearchParams(location.search);
+let D = decodeData(location.hash.slice(1)) || { ...SAMPLE, theme: 'mandir' };
+
+// carved doors (same drawing as the video)
+function templeDoor(c, x, y, w, h, mirror) {
+  c.save(); c.translate(x, y);
+  const g = c.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, mirror ? '#4a0c16' : '#6a1524'); g.addColorStop(.5, '#5a1020'); g.addColorStop(1, mirror ? '#6a1524' : '#4a0c16');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const m = Math.max(10, w * .05), bw = Math.max(3, w * .016);
+  c.strokeStyle = '#d9b45a'; c.lineWidth = bw; c.strokeRect(m, m, w - 2 * m, h - 2 * m);
+  c.fillStyle = '#e9c97a'; const sr = Math.max(2, w * .009);
+  for (let yy = m * 2; yy < h - m; yy += w * .07) { c.beginPath(); c.arc(m, yy, sr, 0, 7); c.arc(w - m, yy, sr, 0, 7); c.fill(); }
+  const cols = 2, rows = 5, px = m * 2.1, py = m * 2.1, pw = (w - px * 2 - m) / cols, ph = (h - py * 2 - m * 4) / rows;
+  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+    const X = px + k * (pw + m), Y = py + r * (ph + m);
+    const pg = c.createLinearGradient(X, Y, X + pw, Y + ph); pg.addColorStop(0, '#741a2b'); pg.addColorStop(1, '#4b0d18');
+    c.fillStyle = pg; c.beginPath(); c.roundRect(X, Y, pw, ph, Math.min(pw, ph) * .12); c.fill();
+    c.strokeStyle = 'rgba(233,201,122,.85)'; c.lineWidth = bw * .55; c.stroke();
+    c.strokeStyle = 'rgba(233,201,122,.35)'; c.lineWidth = bw * .3;
+    c.beginPath(); c.roundRect(X + pw * .1, Y + ph * .1, pw * .8, ph * .8, Math.min(pw, ph) * .1); c.stroke();
+    const rr = Math.min(pw, ph) * .3; c.save(); c.translate(X + pw / 2, Y + ph / 2); c.fillStyle = '#d9b45a';
+    for (let i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.beginPath(); c.ellipse(0, -rr * .55, rr * .2, rr * .45, 0, 0, 7); c.fill(); }
+    c.fillStyle = '#7a4d12'; c.beginPath(); c.arc(0, 0, rr * .22, 0, 7); c.fill(); c.restore();
+  }
+  const kx = mirror ? m * 2.6 : w - m * 2.6, ky = h * .52, kr = w * .07;
+  c.strokeStyle = '#e9c97a'; c.lineWidth = bw * 1.2; c.beginPath(); c.arc(kx, ky + kr * .9, kr, 0, 7); c.stroke();
+  c.fillStyle = '#e9c97a'; c.beginPath(); c.arc(kx, ky, kr * .35, 0, 7); c.fill();
+  const sh = c.createLinearGradient(mirror ? 0 : w, 0, mirror ? 24 : w - 24, 0);
+  sh.addColorStop(0, 'rgba(0,0,0,.45)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = sh; c.fillRect(0, 0, w, h);
+  c.restore();
+}
+function paintDoors() {
+  ['dL', 'dR'].forEach((id, i) => {
+    const cv = document.getElementById(id); if (!cv) return;
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.height * dpr);
+    templeDoor(cv.getContext('2d'), 0, 0, cv.width, cv.height, i === 1);
+  });
+}
+paintDoors(); addEventListener('resize', paintDoors);
+
+function build() {
+  document.title = `${D.groom} & ${D.bride}`;
+  const gb = document.getElementById('gBless'); if (gb) gb.textContent = D.blessing || '';
+  const evs = (D.events || []).filter(e => e.name);
+  const dt = new Date((D.date || '2027-02-14') + 'T00:00:00');
+  const mapQ = D.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.venue + ', ' + D.city)}`;
+  document.getElementById('app').innerHTML = `
+  <section class="hero"><div class="img"></div>
+    <img class="jas" src="assets/temple-jasmine.webp" style="left:4%" alt=""><img class="jas" src="assets/temple-jasmine.webp" style="right:4%;animation-delay:-1.7s" alt="">
+    <img class="leaf l" src="assets/temple-banana-l.webp" alt=""><img class="leaf r" src="assets/temple-banana-r.webp" alt="">
+    <div class="txt">
+      <div class="caps rv" style="color:var(--cream)">Shubh Vivah</div>
+      <div class="script names gold rv d1">${esc(D.groom)}</div>
+      <div class="and rv d2">weds</div>
+      <div class="script names gold rv d3">${esc(D.bride)}</div>
+      <div class="scroll rv d4">Scroll down<i></i></div>
+    </div>
+  </section>
+
+  <section class="wall">
+    <div class="sec">
+      <img class="gopuram rv" src="assets/temple-gopuram.webp" alt="">
+      <div class="deva rv">${esc(D.blessing)}</div>
+      <div class="orn rv">❋</div>
+      <p class="muted rv">${esc(D.family)}</p>
+      <p class="rv d1" style="margin-top:16px">${esc(D.invite)}</p>
+      <div class="script big gold rv d2">${esc(D.groom)}</div>
+      <div class="muted rv d2">with</div>
+      <div class="script big gold rv d3">${esc(D.bride)}</div>
+    </div>
+
+    <div class="sec">
+      <img class="lamp l" src="assets/temple-lamp.webp" alt=""><img class="lamp r" src="assets/temple-lamp.webp" alt="">
+      <div class="script big gold rv" style="font-size:56px">Muhurtham</div>
+      <div class="caps rv" style="letter-spacing:.16em">❋ Scratch to reveal ❋</div>
+      <div class="scratch rv d1">
+        <div class="sc"><b>${dt.getDate()}</b><small>DAY</small><canvas></canvas></div>
+        <div class="sc"><b>${dt.toLocaleString('en', { month: 'short' }).toUpperCase()}</b><small>MONTH</small><canvas></canvas></div>
+        <div class="sc"><b>${dt.getFullYear()}</b><small>YEAR</small><canvas></canvas></div>
+      </div>
+      <div class="hint">${esc(fmtDate(D.date, { weekday: 'long' }))} · ${esc(fmtTime(D.time))}</div>
+    </div>
+
+    <div class="sec" style="margin-top:60px">
+      <img class="bell l" src="assets/temple-bells.webp" alt=""><img class="bell r" src="assets/temple-bells.webp" alt="">
+      <div class="script big gold rv" style="font-size:54px">Wedding Festivities</div>
+      <div class="caps rv">Mark your calendars</div>
+      ${evs.map((e, i) => `<div class="ev rv"><div class="caps" style="letter-spacing:.3em">${['I', 'II', 'III', 'IV', 'V', 'VI'][i] || ''}</div>
+        <div class="script n gold">${esc(e.name)}</div>
+        <div class="d">${esc(fmtDate(e.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))}</div>
+        <p class="muted" style="font-size:18px">${esc(fmtTime(e.time))}${e.place ? '<br>' + esc(e.place) : ''}</p></div>`).join('')}
+    </div>
+
+    ${D.story ? `<div class="sec"><div class="script big gold rv" style="font-size:50px">Dear Family &amp; Friends</div><div class="orn rv">❋</div><p class="muted rv">${esc(D.story)}</p></div>` : ''}
+
+    <div class="sec">
+      <div class="caps rv">The venue</div>
+      <div class="script big gold rv d1" style="font-size:54px">${esc(D.venue)}</div>
+      <p class="muted rv d2">${esc(D.city)}</p>
+      <a class="btn rv d3" href="${esc(mapQ)}" target="_blank" rel="noopener">View on map</a>
+    </div>
+
+    <div class="sec">
+      <div class="script big gold rv" style="font-size:52px">Counting down</div>
+      <div class="cd rv d1" id="cd"></div>
+    </div>
+
+    <div class="sec">
+      <div class="caps rv">Kindly respond</div>
+      <div class="script big gold rv d1" style="font-size:54px">RSVP</div>
+      <form id="rsvp" class="rv d2">
+        <input name="n" placeholder="Your name" required>
+        <select name="e"><option>All events</option>${evs.map(e => `<option>${esc(e.name)}</option>`).join('')}</select>
+        <select name="c">${Array.from({ length: 15 }, (_, i) => `<option>${i + 1} ${i ? 'guests' : 'guest'}</option>`).join('')}</select>
+        <button class="btn" type="submit">Send via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="closing"><div class="img"></div>
+    <img class="leaf l" src="assets/temple-banana-l.webp" alt="" style="z-index:3;width:34%"><img class="leaf r" src="assets/temple-banana-r.webp" alt="" style="z-index:3;width:34%">
+    <div class="txt">
+      <div class="caps rv" style="color:var(--cream)">With love &amp; blessings</div>
+      <div class="script gold rv d1" style="font-size:clamp(54px,15vw,78px);line-height:1.05;margin-top:10px;padding:0 24px">${esc(D.groom)}<br><span style="font-size:.5em">&amp;</span><br>${esc(D.bride)}</div>
+    </div></section>`;
+
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  document.querySelectorAll('.sc canvas').forEach(setupScratch);
+  document.getElementById('rsvp').onsubmit = ev => {
+    ev.preventDefault(); const f = ev.target;
+    const msg = `Hi! ${f.n.value} here — happily confirming for ${D.groom} & ${D.bride}'s wedding. Event: ${f.e.value}, ${f.c.value}.`;
+    window.open(`https://wa.me/${(D.phone || STORE.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+  tick();
+}
+
+// gold foil scratch card
+function setupScratch(cv) {
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  const w = cv.width = (r.width || 96) * dpr, h = cv.height = (r.height || 124) * dpr;
+  const c = cv.getContext('2d');
+  const g = c.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#a37c35'); g.addColorStop(.35, '#ead08a'); g.addColorStop(.5, '#fff1c4'); g.addColorStop(.65, '#d2ad5e'); g.addColorStop(1, '#94702f');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(255,255,255,${Math.random() * .25})`; c.fillRect(Math.random() * w, Math.random() * h, dpr, dpr); }
+  c.fillStyle = 'rgba(122,77,18,.55)';
+  c.save(); c.translate(w / 2, h / 2 - 6 * dpr);
+  for (let i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.beginPath(); c.ellipse(0, -11 * dpr, 4 * dpr, 9 * dpr, 0, 0, 7); c.fill(); }
+  c.restore();
+  c.font = `${13 * dpr}px Cinzel`; c.textAlign = 'center'; c.fillText('SCRATCH', w / 2, h - 18 * dpr);
+  c.globalCompositeOperation = 'destination-out';
+  let down = false, n = 0;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * w / b.width, (e.clientY - b.top) * h / b.height]; };
+  const scr = e => {
+    if (!down) return; const [x, y] = pos(e);
+    c.beginPath(); c.arc(x, y, 16 * dpr, 0, 7); c.fill();
+    if (++n % 8 === 0) {
+      const px = c.getImageData(0, 0, w, h).data; let clear = 0;
+      for (let i = 3; i < px.length; i += 16) if (px[i] === 0) clear++;
+      if (clear / (px.length / 16) > .45) { cv.classList.add('done'); burst(cv); }
+    }
+  };
+  cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); scr(e); });
+  cv.addEventListener('pointermove', scr);
+  cv.addEventListener('pointerup', () => down = false);
+  cv.addEventListener('click', () => { if (n < 3) { cv.classList.add('done'); burst(cv); } });
+}
+
+// falling marigold / rose petals + bursts
+const fx = document.getElementById('fx'), fc = fx.getContext('2d');
+const PC = ['#f29a1d', '#f7c948', '#e4572e', '#ffffff', '#d81b60'];
+const petals = Array.from({ length: 18 }, (_, i) => ({ x: Math.random(), y: Math.random(), s: .4 + Math.random() * .6, r: Math.random() * 6, v: .25 + Math.random() * .5, c: PC[i % PC.length] }));
+const bursts = [];
+function burst(el) {
+  const b = el.getBoundingClientRect();
+  for (let i = 0; i < 40; i++) bursts.push({ x: b.left + b.width / 2, y: b.top + b.height / 2, vx: (Math.random() - .5) * 7, vy: -Math.random() * 7 - 2, life: 1, c: PC[i % PC.length] });
+}
+function rs() { fx.width = innerWidth; fx.height = innerHeight; } addEventListener('resize', rs); rs();
+let showPetals = false;
+(function loop(t) {
+  fc.clearRect(0, 0, fx.width, fx.height);
+  if (showPetals) petals.forEach(p => {
+    p.y += p.v / 600; p.r += .02; if (p.y > 1.05) { p.y = -.05; p.x = Math.random(); }
+    fc.save(); fc.translate(p.x * fx.width + Math.sin(t / 1500 + p.r) * 20, p.y * fx.height); fc.rotate(p.r);
+    fc.globalAlpha = .85; fc.fillStyle = p.c; fc.beginPath(); fc.ellipse(0, 0, 7 * p.s + 3, 4 * p.s + 2, 0, 0, 7); fc.fill(); fc.restore();
+  });
+  for (let i = bursts.length - 1; i >= 0; i--) {
+    const b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += .25; b.life -= .02;
+    if (b.life <= 0) { bursts.splice(i, 1); continue; }
+    fc.globalAlpha = b.life; fc.fillStyle = b.c; fc.fillRect(b.x, b.y, 4, 6); fc.globalAlpha = 1;
+  }
+  requestAnimationFrame(loop);
+})(0);
+
+function tick() {
+  const el = document.getElementById('cd'); if (!el) return;
+  let s = Math.max(0, (new Date(D.date + 'T' + (D.time || '00:00')) - Date.now()) / 1000 | 0);
+  const v = [s / 86400 | 0, s % 86400 / 3600 | 0, s % 3600 / 60 | 0, s % 60];
+  el.innerHTML = ['Days', 'Hours', 'Mins', 'Secs'].map((l, i) => `<div><b>${String(v[i]).padStart(2, '0')}</b><span>${l.toUpperCase()}</span></div>`).join('');
+}
+setInterval(tick, 1000);
+
+// open the temple doors + temple bell + music
+let ac, playing = false;
+const gate = document.getElementById('gate'), mb = document.getElementById('music');
+function bell(ac, dest, t0) {
+  [1, 2.76, 5.4, 8.93].forEach((m, i) => {
+    const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 520 * m;
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.18 / (i + 1), t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + 3.5 / (i * .6 + 1));
+    o.connect(g).connect(dest); o.start(t0); o.stop(t0 + 4);
+  });
+}
+function openGate() {
+  if (gate.classList.contains('open')) return;
+  gate.classList.add('open');
+  setTimeout(() => { document.body.classList.remove('locked'); showPetals = true; document.querySelectorAll('.hero .rv').forEach(r => r.classList.add('in')); }, 1700);
+  setTimeout(() => gate.classList.add('gone'), 2300);
+  setTimeout(() => gate.remove(), 3400);
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const g = ac.createGain(); g.gain.value = .7; g.connect(ac.destination);
+    bell(ac, g, ac.currentTime + .05); bell(ac, g, ac.currentTime + .9);
+    const loop = () => scheduleMusic(ac, g, ac.currentTime + .05, 30); setTimeout(loop, 1200); setInterval(loop, 30000);
+    playing = true; mb.style.display = 'block'; mb.classList.add('on');
+  } catch (e) {}
+}
+document.getElementById('stage').onclick = openGate;
+mb.onclick = () => { if (!ac) return; playing ? ac.suspend() : ac.resume(); playing = !playing; mb.classList.toggle('on', playing); };
+if (qs.get('preview') === '1') { gate.remove(); document.body.classList.remove('locked'); showPetals = true; }
+
+addEventListener('message', e => {
+  if (e.data && e.data.type === 'invite-data') { D = e.data.data; build(); document.querySelectorAll('.rv').forEach(r => r.classList.add('in')); }
+});
+let built = false; const once = () => { if (!built) { built = true; build(); } };
+document.fonts.ready.then(once); setTimeout(once, 1500);
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ async function loadFonts() {
   list.push("60px 'Pinyon Script'");
   try { await Promise.all(list.map(f => document.fonts.load(f, "अ Aa"))); } catch (e) {}
   if (typeof loadPearl === "function") await loadPearl();
+  if (typeof loadTemple === "function") await loadTemple();
 }
 
 // deterministic pseudo random
@@ -278,6 +279,7 @@ function namesBlock(c, th, d, y, a, scale = 1) {
 
 function drawVideoFrame(c, th, d, t) {
   if (th.premium === "pearl") return drawPearlVideo(c, d, t);
+  if (th.premium === "temple") return drawTempleVideo(c, d, t);
   drawDecor(c, th, t);
   const evs = (d.events || []).filter(e => e.name).slice(0, 6);
   // S1 blessing
@@ -339,6 +341,7 @@ function drawVideoFrame(c, th, d, t) {
 // PDF pages (static)
 function drawPdfPage(c, th, d, page) {
   if (th.premium === "pearl") return drawPearlPdf(c, d, page);
+  if (th.premium === "temple") return drawTemplePdf(c, d, page);
   const t = 2.2;
   drawDecor(c, th, t, { noPetals: page === 2 });
   if (page === 1) {

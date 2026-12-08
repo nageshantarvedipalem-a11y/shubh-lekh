@@ -16,6 +16,14 @@ const THEMES = {
     price: { website: 1999, video: 1299, pdf: 599, combo: 2999 }, mrp: { website: 3999, video: 2499, pdf: 1199, combo: 5999 },
     canva: "",
   },
+  mandir: {
+    id: "mandir", name: "Mandir Sunset", tag: "ROYALE", premium: "temple", page: "temple.html", img: "assets/temple-hero.jpg", sample: "samples/mandir-sunset-video.mp4", samplePdf: "samples/mandir-sunset-invite.pdf",
+    desc: "Carved temple doors swing open onto a painted sunset temple, with swinging bells, banana leaves, brass lamps & falling petals.",
+    bg1: "#561020", bg2: "#2c050c", primary: "#e3c36f", accent: "#f6dc93", text: "#fbeed2", soft: "#fff3d6",
+    petals: ["#f29a1d", "#f7c948", "#ffffff"], motif: "temple",
+    price: { website: 1999, video: 1299, pdf: 599, combo: 2999 }, mrp: { website: 3999, video: 2499, pdf: 1199, combo: 5999 },
+    canva: "",
+  },
   royal: {
     id: "royal", name: "Royal Maroon", tag: "SIGNATURE",
     desc: "Palace jharokha, swinging golden bells, marigold garlands & a glowing diya.",
