@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Customise your invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
 .ed{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:30px;padding:30px 0 60px}
@@ -16,7 +16,7 @@ label{display:block;font-size:15px;color:var(--muted);margin-top:8px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .evrow{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:8px;position:relative}
 .evrow .x{position:absolute;top:6px;right:8px;border:0;background:none;cursor:pointer;color:var(--muted);font-size:18px}
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .themes button{border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;padding:0;background:none}
 .themes button.on{border-color:var(--maroon)}
 .themes img{aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -78,6 +78,7 @@ label{display:block;font-size:15px;color:var(--muted);margin-top:8px}
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="js/themes.js"></script>
 <script src="js/render.js"></script>
+<script src="js/pearl-render.js"></script>
 <script>
 document.querySelectorAll('.brand').forEach(e => e.textContent = STORE.name);
 const qs = new URLSearchParams(location.search);
@@ -91,7 +92,7 @@ const f = document.getElementById('f');
 const tEl = document.getElementById('themes');
 Object.values(THEMES).forEach(th => {
   const b = document.createElement('button'); b.type = 'button'; b.dataset.id = th.id;
-  b.innerHTML = `<img src="assets/${th.id}.png" alt=""><span>${th.name}</span>`;
+  b.innerHTML = `<img src="${th.img || 'assets/' + th.id + '.png'}" alt=""><span>${th.name}</span>`;
   b.onclick = () => { D.theme = th.id; changed(); };
   tEl.appendChild(b);
 });
@@ -120,13 +121,16 @@ drawEvents();
 
 // preview
 const frame = document.getElementById('frame'), cv = document.getElementById('cv'), cx = cv.getContext('2d');
-frame.src = 'invite.html?preview=1#' + encodeData(D);
+const pageOf = () => (THEMES[D.theme] || {}).page || 'invite.html';
+let curPage = pageOf();
+frame.src = curPage + '?preview=1#' + encodeData(D);
 let pdfPage = 1, playT0 = performance.now(), busy = false;
 
 function changed() {
   localStorage.setItem('invite-draft', JSON.stringify(D));
   tEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === D.theme));
-  frame.contentWindow && frame.contentWindow.postMessage({ type: 'invite-data', data: D }, '*');
+  if (pageOf() !== curPage) { curPage = pageOf(); frame.src = curPage + '?preview=1#' + encodeData(D); }
+  else frame.contentWindow && frame.contentWindow.postMessage({ type: 'invite-data', data: D }, '*');
   if (tab === 'pdf') drawPdf();
 }
 function drawPdf() { cx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); drawPdfPage(cx, THEMES[D.theme], D, pdfPage); }
@@ -151,7 +155,7 @@ function setTab(t) {
   if (t === 'website') {
     acts.innerHTML = `<button class="btn btn-p" id="copy">Copy my invite link</button><button class="btn btn-o" id="open">Open full site</button>`;
     note.textContent = 'Your personalised wedding website. Share the link on WhatsApp — guests tap to open, see every event and RSVP.';
-    const link = () => new URL('invite.html#' + encodeData(D), location.href).href;
+    const link = () => new URL(pageOf() + '#' + encodeData(D), location.href).href;
     document.getElementById('copy').onclick = async e => { try { await navigator.clipboard.writeText(link()); e.target.textContent = 'Copied ✓'; } catch (_) { prompt('Copy your link:', link()); } };
     document.getElementById('open').onclick = () => window.open(link(), '_blank');
   } else if (t === 'video') {

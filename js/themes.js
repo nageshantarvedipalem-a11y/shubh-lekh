@@ -8,6 +8,14 @@ const STORE = {
 // Each theme = one template sold in 3 formats.
 // canva: paste the Canva "template link" (Share → Template link) so buyers get their own copy.
 const THEMES = {
+  pearl: {
+    id: "pearl", name: "Ivory Pearl", tag: "ROYALE", premium: "pearl", page: "pearl.html", img: "assets/pearl-envelope.jpg", sample: "samples/ivory-pearl-video.mp4", samplePdf: "samples/ivory-pearl-invite.pdf",
+    desc: "Embossed envelope with your monogram seal that opens in a burst of light, scratch-to-reveal date & cinematic video.",
+    bg1: "#f6f0e4", bg2: "#efe6d6", primary: "#b48a3c", accent: "#d9b866", text: "#4b3b28", soft: "#fffaf0",
+    petals: ["#ffffff"], motif: "pearl",
+    price: { website: 1999, video: 1299, pdf: 599, combo: 2999 }, mrp: { website: 3999, video: 2499, pdf: 1199, combo: 5999 },
+    canva: "",
+  },
   royal: {
     id: "royal", name: "Royal Maroon", tag: "SIGNATURE",
     desc: "Palace jharokha, swinging golden bells, marigold garlands & a glowing diya.",

@@ -20,7 +20,7 @@
     <div class="eyebrow">Digital wedding invitations</div>
     <h1>Your love story, in a <span class="script" style="font-size:1.15em">beautiful</span> first letter</h1>
     <p>Animated invitation templates in three formats — a <b>wedding website</b>, a <b>video</b> for WhatsApp and a printable <b>PDF</b>. Type your names, preview live and download instantly.</p>
-    <div class="ctas"><a class="btn btn-p" href="#designs">See designs →</a><a class="btn btn-o" href="customize.html?theme=royal">Try the editor</a></div>
+    <div class="ctas"><a class="btn btn-p" href="#designs">See designs →</a><a class="btn btn-o" href="customize.html?theme=pearl">Try the editor</a></div>
     <div class="chips"><div class="chip"><b>RSVP in one tap</b>Guests reply from the invite</div><div class="chip"><b>Instant delivery</b>Edit & download yourself</div></div>
   </div>
   <div class="phone"><iframe id="heroDemo" title="Live invite demo" loading="lazy"></iframe></div>
@@ -96,7 +96,7 @@
 document.querySelectorAll('.brand').forEach(e => e.textContent = STORE.name);
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.querySelectorAll('.wa-link').forEach(a => a.href = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(a.dataset.msg)}`);
-document.getElementById('heroDemo').src = 'invite.html?demo=royal#' + encodeData(SAMPLE);
+document.getElementById('heroDemo').src = 'pearl.html#' + encodeData({ ...SAMPLE, theme: 'pearl' });
 
 const LABEL = { website: 'Website', video: 'Video', pdf: 'PDF', combo: 'Combo' };
 let filter = 'all';
@@ -109,15 +109,16 @@ function render() {
     const draw = () => {
       const off = Math.round(100 - th.price[sel] / th.mrp[sel] * 100);
       card.innerHTML = `
-        <div class="img"><img src="assets/${th.id}.png" alt="${esc(th.name)} invitation"><span class="badge">-${off}%</span><span class="tag">★ ${th.tag}</span></div>
+        <div class="img"><img src="${th.img || 'assets/' + th.id + '.png'}" alt="${esc(th.name)} invitation"><span class="badge">-${off}%</span><span class="tag">★ ${th.tag}</span></div>
         <div class="body">
           <h3>${esc(th.name)}</h3><p>${esc(th.desc)}</p>
           <div class="fmt-pick">${fmts.map(f => `<button data-f="${f}" class="${f === sel ? 'on' : ''}">${LABEL[f]}</button>`).join('')}</div>
           <div class="price">₹${th.price[sel].toLocaleString('en-IN')} <s>₹${th.mrp[sel].toLocaleString('en-IN')}</s></div>
           <div class="acts">
-            <a class="btn btn-o" href="invite.html?demo=${th.id}#${encodeData({ ...SAMPLE, theme: th.id })}" target="_blank">View demo</a>
+            <a class="btn btn-o" href="${th.page || 'invite.html'}?demo=${th.id}#${encodeData({ ...SAMPLE, theme: th.id })}" target="_blank">View demo</a>
             <a class="btn btn-p" href="customize.html?theme=${th.id}&format=${sel}">Customise</a>
           </div>
+          ${th.sample ? `<div class="acts"><a class="btn btn-o" href="${th.sample}" target="_blank">▶ Sample video</a><a class="btn btn-o" href="${th.samplePdf}" target="_blank">Sample PDF</a></div>` : ''}
           <a class="btn btn-wa" style="justify-content:center;font-size:13px" target="_blank"
              href="https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(`Hi! I'd like to order "${th.name}" — ${LABEL[sel]} (₹${th.price[sel]}).`)}">Order on WhatsApp</a>
         </div>`;
