@@ -246,7 +246,7 @@ function txt(c, s, x, y, font, color, alpha = 1, opts = {}) {
   if (opts.glow) { c.shadowColor = opts.glow; c.shadowBlur = 24; }
   if (opts.spacing) { try { c.letterSpacing = opts.spacing + "px"; } catch (e) {} }
   let size = parseInt(font.match(/(\d+)px/)[1]);
-  const maxW = opts.maxW || W - 220;
+  const maxW = opts.maxW || 700;
   while (c.measureText(s).width > maxW && size > 20) { size -= 2; c.font = font.replace(/\d+px/, size + "px"); }
   c.fillText(s, x, y); c.restore();
 }
@@ -255,7 +255,7 @@ function wrapLines(c, s, font, maxW) {
   words.forEach(w => { const test = line ? line + " " + w : w; if (c.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test; });
   if (line) lines.push(line); return lines;
 }
-function para(c, s, x, y, font, color, alpha, lh, maxW = 760) {
+function para(c, s, x, y, font, color, alpha, lh, maxW = 700) {
   wrapLines(c, s, font, maxW).forEach((l, i) => txt(c, l, x, y + i * lh, font, color, alpha, { maxW }));
 }
 function divider(c, th, y, alpha = 1, w = 300) {
@@ -313,19 +313,22 @@ function drawVideoFrame(c, th, d, t) {
   if (a) {
     txt(c, "THE CELEBRATIONS", W / 2, 560, `600 42px ${FONTS.caps}`, th.primary, a, { spacing: 5 });
     divider(c, th, 620, a);
+    const bottom = th.motif === "temple" ? 1300 : 1600, gap = Math.min(170, (bottom - 730) / Math.max(1, evs.length - 1));
     evs.forEach((e, i) => {
-      const ea = a * ease((t - 14.2 - i * 0.45) / 0.7), y = 730 + i * 170;
-      txt(c, e.name, W / 2, y, `76px ${FONTS.script}`, th.accent, ea);
-      txt(c, [fmtDate(e.date, { day: "numeric", month: "short", weekday: "short" }), fmtTime(e.time).replace(" onwards", ""), e.place].filter(Boolean).join("  ·  "), W / 2, y + 66, `38px ${FONTS.serif}`, th.text, ea);
+      const ea = a * ease((t - 14.2 - i * 0.45) / 0.7), y = 730 + i * gap;
+      txt(c, e.name, W / 2, y, `76px ${FONTS.script}`, th.accent, ea, { maxW: 640 });
+      txt(c, [fmtDate(e.date, { day: "numeric", month: "short", weekday: "short" }), fmtTime(e.time).replace(" onwards", ""), e.place].filter(Boolean).join("  ·  "), W / 2, y + 66, `38px ${FONTS.serif}`, th.text, ea, { maxW: 620 });
     });
   }
   // S5 closing
   a = env(t, 18.6, VIDEO_SECONDS + 1);
   if (a) {
-    para(c, d.story || "We can't wait to celebrate with you!", W / 2, 700, `italic 46px ${FONTS.serif}`, th.text, a, 60);
-    namesBlock(c, th, d, 960, a, 0.75);
-    txt(c, "YOUR PRESENCE IS OUR BLESSING", W / 2, 1330, `600 34px ${FONTS.caps}`, th.primary, a, { spacing: 4 });
-    if (d.phone) txt(c, "RSVP  " + d.phone, W / 2, 1400, `40px ${FONTS.serif}`, th.text, a);
+    const n = wrapLines(c, d.story || "We can't wait to celebrate with you!", `italic 46px ${FONTS.serif}`, 700).length;
+    para(c, d.story || "We can't wait to celebrate with you!", W / 2, 640, `italic 46px ${FONTS.serif}`, th.text, a, 60);
+    const ny = 640 + n * 60 + 150;
+    namesBlock(c, th, d, ny, a, 0.75);
+    txt(c, "YOUR PRESENCE IS OUR BLESSING", W / 2, ny + 330, `600 34px ${FONTS.caps}`, th.primary, a, { spacing: 4 });
+    if (d.phone) txt(c, "RSVP  " + d.phone, W / 2, ny + 395, `40px ${FONTS.serif}`, th.text, a);
   }
   // opening doors (0 – 1.6s)
   if (t < 1.8) {
@@ -344,6 +347,8 @@ function drawPdfPage(c, th, d, page) {
   if (th.premium === "temple") return drawTemplePdf(c, d, page);
   const t = 2.2;
   drawDecor(c, th, t, { noPetals: page === 2 });
+  const up = th.motif === "temple" ? 200 : 0;
+  c.save(); c.translate(0, -up);
   if (page === 1) {
     txt(c, d.blessing, W / 2, 560, `46px ${FONTS.deva}`, th.accent, 1);
     divider(c, th, 625);
@@ -358,16 +363,18 @@ function drawPdfPage(c, th, d, page) {
   } else {
     txt(c, "THE CELEBRATIONS", W / 2, 520, `600 44px ${FONTS.caps}`, th.primary, 1, { spacing: 5 });
     divider(c, th, 585);
-    (d.events || []).filter(e => e.name).slice(0, 6).forEach((e, i) => {
-      const y = 690 + i * 165;
-      txt(c, e.name, W / 2, y, `74px ${FONTS.script}`, th.accent, 1);
-      txt(c, [fmtDate(e.date, { weekday: "short", day: "numeric", month: "short" }), fmtTime(e.time).replace(" onwards", ""), e.place].filter(Boolean).join("  ·  "), W / 2, y + 64, `36px ${FONTS.serif}`, th.text, 1);
+    const pe = (d.events || []).filter(e => e.name).slice(0, 6), pgap = Math.min(165, (up ? 640 : 800) / Math.max(1, pe.length));
+    pe.forEach((e, i) => {
+      const y = 690 + i * pgap;
+      txt(c, e.name, W / 2, y, `74px ${FONTS.script}`, th.accent, 1, { maxW: 640 });
+      txt(c, [fmtDate(e.date, { weekday: "short", day: "numeric", month: "short" }), fmtTime(e.time).replace(" onwards", ""), e.place].filter(Boolean).join("  ·  "), W / 2, y + 64, `36px ${FONTS.serif}`, th.text, 1, { maxW: 620 });
     });
-    const yb = 1700;
+    const yb = up ? 1450 : 1700;
     txt(c, "YOUR PRESENCE IS OUR BLESSING", W / 2, yb - 70, `600 30px ${FONTS.caps}`, th.primary, 1, { spacing: 4 });
-    txt(c, d.groom + "  &  " + d.bride, W / 2, yb, `70px ${FONTS.script}`, th.accent, 1);
+    txt(c, d.groom + "  &  " + d.bride, W / 2, yb, `70px ${FONTS.script}`, th.accent, 1, { maxW: 640 });
     if (d.phone) txt(c, "RSVP  " + d.phone, W / 2, yb + 70, `34px ${FONTS.serif}`, th.text, 1);
   }
+  c.restore();
 }
 
 // ---------- background music for the video (generated, royalty-free) ----------

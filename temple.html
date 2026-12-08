@@ -61,7 +61,7 @@ body.locked{overflow:hidden;height:100vh}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ===== Maroon sections ===== */
-.wall{position:relative;padding:70px 40px 80px;text-align:center;
+.wall{position:relative;padding:70px clamp(20px,7vw,40px) 80px;text-align:center;
   background:radial-gradient(circle,rgba(227,195,111,.08) 2px,transparent 3px) 0 0/40px 40px,radial-gradient(ellipse at 50% 30%,#7d1a2a 0,#561020 50%,#2c050c 100%)}
 .wall:before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(227,195,111,.7);outline:1px solid rgba(227,195,111,.3);outline-offset:-8px;pointer-events:none}
 .sec{position:relative;padding:36px 0}
@@ -73,31 +73,31 @@ body.locked{overflow:hidden;height:100vh}
 .deva{font-family:'Tiro Devanagari Hindi',serif;color:var(--gold);font-size:20px}
 .muted{color:var(--muted);font-style:italic}
 p{font-size:20px}
-.lamp{position:absolute;top:110px;width:58px;pointer-events:none;filter:drop-shadow(0 0 18px rgba(255,190,80,.55));animation:flick 2.4s ease-in-out infinite alternate}
+.lamp{position:absolute;top:110px;width:clamp(34px,12vw,58px);pointer-events:none;filter:drop-shadow(0 0 18px rgba(255,190,80,.55));animation:flick 2.4s ease-in-out infinite alternate}
 .lamp.l{left:-12px}.lamp.r{right:-12px}
 @keyframes flick{0%{filter:drop-shadow(0 0 12px rgba(255,190,80,.4))}100%{filter:drop-shadow(0 0 26px rgba(255,200,90,.8))}}
-.bell{position:absolute;top:-70px;width:52px;transform-origin:50% 0;animation:swing 2.8s ease-in-out infinite alternate;pointer-events:none}
+.bell{position:absolute;top:-70px;width:clamp(30px,10vw,52px);transform-origin:50% 0;animation:swing 2.8s ease-in-out infinite alternate;pointer-events:none}
 .bell.l{left:4px}.bell.r{right:4px;animation-delay:-1.4s}
 
 .rv{opacity:0;filter:blur(8px);transform:translateY(26px);transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;filter:none;transform:none}
 .rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}.rv.d4{transition-delay:.6s}
 
-.scratch{display:flex;gap:12px;justify-content:center;margin-top:20px}
-.sc{position:relative;width:96px;height:124px;border-radius:48px 48px 12px 12px;background:#3a0710;border:1.5px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden}
-.sc b{font:600 40px 'Cormorant Garamond';color:var(--gold2);line-height:1}
+.scratch{display:flex;gap:clamp(6px,2.5vw,12px);justify-content:center;margin-top:20px}
+.sc{position:relative;flex:0 1 96px;min-width:0;height:124px;border-radius:48px 48px 12px 12px;background:#3a0710;border:1.5px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden}
+.sc b{font:600 clamp(26px,9vw,40px) 'Cormorant Garamond';color:var(--gold2);line-height:1}
 .sc small{font:11px 'Cinzel';letter-spacing:.2em;color:var(--gold);margin-top:6px}
 .sc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s}
 .sc canvas.done{opacity:0;pointer-events:none}
 .hint{font:italic 16px 'Cormorant Garamond';color:var(--muted);margin-top:12px}
 
-.ev{position:relative;margin:26px auto;padding:50px 26px 30px;max-width:320px;background:linear-gradient(rgba(60,8,18,.92),rgba(40,5,12,.92));border:1.5px solid var(--gold);border-radius:170px 170px 16px 16px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.ev{position:relative;margin:26px auto;padding:50px clamp(14px,5vw,26px) 30px;max-width:320px;background:linear-gradient(rgba(60,8,18,.92),rgba(40,5,12,.92));border:1.5px solid var(--gold);border-radius:170px 170px 16px 16px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
 .ev:before{content:"";position:absolute;inset:8px;border:1px solid rgba(227,195,111,.35);border-radius:160px 160px 10px 10px;pointer-events:none}
-.ev .n{font-size:44px;line-height:1.1}
+.ev .n{font-size:clamp(34px,10vw,44px);line-height:1.1}
 .ev .d{font:600 13px 'Cinzel';letter-spacing:.18em;color:var(--cream);margin-top:8px}
 
-.cd{display:flex;gap:10px;justify-content:center;margin-top:16px}
-.cd div{width:74px;padding:12px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.cd{display:flex;gap:clamp(5px,2vw,10px);justify-content:center;margin-top:16px}
+.cd div{flex:0 1 74px;min-width:0;padding:12px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
 .cd b{display:block;font:300 36px 'Cormorant Garamond';color:var(--gold2)}
 .cd span{font:10px 'Cinzel';letter-spacing:.2em;color:var(--gold)}
 .btn{display:inline-block;margin-top:18px;padding:13px 30px;border-radius:999px;background:linear-gradient(100deg,#b88a35,#f6dc93,#b88a35);color:#3a0710;font:600 12.5px 'Cinzel';letter-spacing:.2em;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35)}
@@ -206,7 +206,7 @@ function build() {
 
     <div class="sec">
       <img class="lamp l" src="assets/temple-lamp.webp" alt=""><img class="lamp r" src="assets/temple-lamp.webp" alt="">
-      <div class="script big gold rv" style="font-size:56px">Muhurtham</div>
+      <div class="script big gold rv" style="font-size:clamp(36px,12.5vw,56px)">Muhurtham</div>
       <div class="caps rv" style="letter-spacing:.16em">❋ Scratch to reveal ❋</div>
       <div class="scratch rv d1">
         <div class="sc"><b>${dt.getDate()}</b><small>DAY</small><canvas></canvas></div>
@@ -218,7 +218,7 @@ function build() {
 
     <div class="sec" style="margin-top:60px">
       <img class="bell l" src="assets/temple-bells.webp" alt=""><img class="bell r" src="assets/temple-bells.webp" alt="">
-      <div class="script big gold rv" style="font-size:54px">Wedding Festivities</div>
+      <div class="script big gold rv" style="font-size:clamp(36px,12.5vw,54px)">Wedding Festivities</div>
       <div class="caps rv">Mark your calendars</div>
       ${evs.map((e, i) => `<div class="ev rv"><div class="caps" style="letter-spacing:.3em">${['I', 'II', 'III', 'IV', 'V', 'VI'][i] || ''}</div>
         <div class="script n gold">${esc(e.name)}</div>
@@ -226,23 +226,23 @@ function build() {
         <p class="muted" style="font-size:18px">${esc(fmtTime(e.time))}${e.place ? '<br>' + esc(e.place) : ''}</p></div>`).join('')}
     </div>
 
-    ${D.story ? `<div class="sec"><div class="script big gold rv" style="font-size:50px">Dear Family &amp; Friends</div><div class="orn rv">❋</div><p class="muted rv">${esc(D.story)}</p></div>` : ''}
+    ${D.story ? `<div class="sec"><div class="script big gold rv" style="font-size:clamp(36px,12.5vw,50px)">Dear Family &amp; Friends</div><div class="orn rv">❋</div><p class="muted rv">${esc(D.story)}</p></div>` : ''}
 
     <div class="sec">
       <div class="caps rv">The venue</div>
-      <div class="script big gold rv d1" style="font-size:54px">${esc(D.venue)}</div>
+      <div class="script big gold rv d1" style="font-size:clamp(36px,12.5vw,54px)">${esc(D.venue)}</div>
       <p class="muted rv d2">${esc(D.city)}</p>
       <a class="btn rv d3" href="${esc(mapQ)}" target="_blank" rel="noopener">View on map</a>
     </div>
 
     <div class="sec">
-      <div class="script big gold rv" style="font-size:52px">Counting down</div>
+      <div class="script big gold rv" style="font-size:clamp(36px,12.5vw,52px)">Counting down</div>
       <div class="cd rv d1" id="cd"></div>
     </div>
 
     <div class="sec">
       <div class="caps rv">Kindly respond</div>
-      <div class="script big gold rv d1" style="font-size:54px">RSVP</div>
+      <div class="script big gold rv d1" style="font-size:clamp(36px,12.5vw,54px)">RSVP</div>
       <form id="rsvp" class="rv d2">
         <input name="n" placeholder="Your name" required>
         <select name="e"><option>All events</option>${evs.map(e => `<option>${esc(e.name)}</option>`).join('')}</select>
@@ -346,12 +346,13 @@ function bell(ac, dest, t0) {
     o.connect(g).connect(dest); o.start(t0); o.stop(t0 + 4);
   });
 }
-function openGate() {
+function openGate(silent) {
   if (gate.classList.contains('open')) return;
   gate.classList.add('open');
   setTimeout(() => { document.body.classList.remove('locked'); showPetals = true; document.querySelectorAll('.hero .rv').forEach(r => r.classList.add('in')); }, 1700);
   setTimeout(() => gate.classList.add('gone'), 2300);
   setTimeout(() => gate.remove(), 3400);
+  if (silent === true) return;
   try {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     const g = ac.createGain(); g.gain.value = .7; g.connect(ac.destination);
@@ -369,6 +370,33 @@ addEventListener('message', e => {
 });
 let built = false; const once = () => { if (!built) { built = true; build(); } };
 document.fonts.ready.then(once); setTimeout(once, 1500);
+
+// ---- autoplay demo (used by the store's hero phone): opens itself, reveals the date, scrolls through ----
+if (qs.get('autoplay') === '1') {
+  let stopAuto = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => stopAuto = true, { passive: true }));
+  setTimeout(() => openGate(true), 1800);
+  const autoReveal = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; autoReveal.unobserve(e.target);
+    setTimeout(() => { e.target.classList.add('done'); burst(e.target); }, 700 + 350 * [...document.querySelectorAll('.sc canvas')].indexOf(e.target));
+  }), { threshold: .9 });
+  const watchCards = () => document.querySelectorAll('.sc canvas').forEach(cv => autoReveal.observe(cv));
+  setTimeout(watchCards, 2500);
+  setTimeout(() => {
+    let last = performance.now(), pause = 0;
+    (function step(now) {
+      if (stopAuto) return;
+      const dt = Math.min(64, now - last); last = now;
+      if (pause > 0) pause -= dt; else scrollBy(0, dt * .07);
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        setTimeout(() => parent.postMessage({ type: 'demo-done' }, '*'), 3000); return;
+      }
+      const sc = document.querySelector('.scratch');
+      if (sc && !sc.dataset.paused) { const r = sc.getBoundingClientRect(); if (r.top < innerHeight * .55) { sc.dataset.paused = 1; pause = 2600; } }
+      requestAnimationFrame(step);
+    })(last);
+  }, 6200);
+}
 </script>
 </body>
 </html>

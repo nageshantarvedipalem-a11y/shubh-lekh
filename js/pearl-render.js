@@ -35,7 +35,7 @@ function goldFill(c, x0, x1, t = 0) {
 function pt(c, s, x, y, size, family, fill, a = 1, opts = {}) {
   if (!s || a <= 0) return;
   c.save(); c.globalAlpha *= clamp(a);
-  let sz = size; const maxW = opts.maxW || W - 240;
+  let sz = size; const maxW = opts.maxW || 720;
   const font = () => `${opts.weight || ""} ${opts.italic ? "italic" : ""} ${sz}px ${family}`;
   c.font = font(); if (opts.spacing) try { c.letterSpacing = opts.spacing + "px"; } catch (e) {}
   while (c.measureText(s).width > maxW && sz > 18) { sz -= 2; c.font = font(); }
@@ -47,7 +47,7 @@ function pt(c, s, x, y, size, family, fill, a = 1, opts = {}) {
   c.fillStyle = fill === "gold" ? goldFill(c, x - w / 2, x + w / 2, opts.t || 0) : fill;
   c.fillText(s, x, y + (1 - clamp(a)) * 22); c.restore();
 }
-function wrapPt(c, s, x, y, size, family, fill, a, lh, maxW = 760, opts = {}) {
+function wrapPt(c, s, x, y, size, family, fill, a, lh, maxW = 700, opts = {}) {
   c.font = `${opts.italic ? "italic " : ""}${size}px ${family}`;
   const words = String(s || "").split(/\s+/), lines = []; let l = "";
   words.forEach(w => { const tt = l ? l + " " + w : w; if (c.measureText(tt).width > maxW && l) { lines.push(l); l = w; } else l = tt; });
@@ -140,9 +140,9 @@ function drawPearlVideo(c, d, t) {
     c.fillStyle = g; c.fillRect(0, 0, W, H); vignette(c, .3);
     const out = 1 - clamp((t - 9.9) / .5);
     pt(c, "THE WEDDING OF", W / 2, H * .70, 34, "'Cinzel', serif", "#f3e2ad", stag(t, 5.6, 0) * out, { spacing: 12 });
-    pt(c, d.groom, W / 2, H * .77, 150, SCRIPT, "#ffffff", stag(t, 5.6, 1) * out, { shadow: "rgba(0,0,0,.4)" });
+    pt(c, d.groom, W / 2, H * .77, 150, SCRIPT, "#ffffff", stag(t, 5.6, 1) * out, { shadow: "rgba(0,0,0,.4)", maxW: 880 });
     pt(c, "&", W / 2, H * .835, 60, "'Cormorant Garamond', serif", "#f3e2ad", stag(t, 5.6, 2) * out, { italic: true });
-    pt(c, d.bride, W / 2, H * .895, 150, SCRIPT, "#ffffff", stag(t, 5.6, 3) * out, { shadow: "rgba(0,0,0,.4)" });
+    pt(c, d.bride, W / 2, H * .895, 150, SCRIPT, "#ffffff", stag(t, 5.6, 3) * out, { shadow: "rgba(0,0,0,.4)", maxW: 880 });
     dust(c, t, 50, "255,236,190");
     if (t > 9.9) { c.fillStyle = `rgba(250,245,235,${clamp((t - 9.9) / .5)})`; c.fillRect(0, 0, W, H); }
     return;
@@ -196,10 +196,12 @@ function drawPearlVideo(c, d, t) {
   cover(c, PEARL.couple, 1.35 - 0.1 * ease((t - 19.2) / 3), .5, .62);
   c.fillStyle = "rgba(30,20,8,.42)"; c.fillRect(0, 0, W, H); vignette(c, .5);
   if (t < 19.6) { c.fillStyle = `rgba(250,245,235,${1 - clamp((t - 19.2) / .4)})`; c.fillRect(0, 0, W, H); }
-  pt(c, "WE CAN'T WAIT TO CELEBRATE WITH YOU", W / 2, H * .38, 30, "'Cinzel', serif", "#f3e2ad", stag(t, 19.4, 0), { spacing: 8 });
-  pt(c, `${d.groom} & ${d.bride}`, W / 2, H * .47, 140, SCRIPT, "#ffffff", stag(t, 19.4, 1), { shadow: "rgba(0,0,0,.4)" });
-  pt(c, fmtDate(d.date, { day: "numeric", month: "long", year: "numeric" }), W / 2, H * .55, 44, "'Cormorant Garamond', serif", "#f3e2ad", stag(t, 19.4, 2), { italic: true });
-  if (d.phone) pt(c, "RSVP  " + d.phone, W / 2, H * .61, 36, "'Cormorant Garamond', serif", "#ffffff", stag(t, 19.4, 3));
+  pt(c, "WE CAN'T WAIT TO CELEBRATE WITH YOU", W / 2, H * .37, 30, "'Cinzel', serif", "#f3e2ad", stag(t, 19.4, 0), { spacing: 8 });
+  pt(c, d.groom, W / 2, H * .45, 130, SCRIPT, "#ffffff", stag(t, 19.4, 1), { shadow: "rgba(0,0,0,.4)", maxW: 820 });
+  pt(c, "&", W / 2, H * .505, 56, "'Cormorant Garamond', serif", "#f3e2ad", stag(t, 19.4, 1), { italic: true });
+  pt(c, d.bride, W / 2, H * .56, 130, SCRIPT, "#ffffff", stag(t, 19.4, 2), { shadow: "rgba(0,0,0,.4)", maxW: 820 });
+  pt(c, fmtDate(d.date, { day: "numeric", month: "long", year: "numeric" }), W / 2, H * .63, 44, "'Cormorant Garamond', serif", "#f3e2ad", stag(t, 19.4, 3), { italic: true });
+  if (d.phone) pt(c, "RSVP  " + d.phone, W / 2, H * .68, 36, "'Cormorant Garamond', serif", "#ffffff", stag(t, 19.4, 3));
   dust(c, t, 60, "255,236,190");
 }
 
@@ -243,6 +245,6 @@ function drawPearlPdf(c, d, page) {
       pt(c, [fmtDate(e.date, { weekday: "short", day: "numeric", month: "short" }), fmtTime(e.time).replace(" onwards", ""), e.place].filter(Boolean).join("  ·  "),
         W / 2, y + 58, 32, "'Cormorant Garamond', serif", "#7d6a52", 1, { italic: true, blur: 0 });
     });
-    pt(c, `${d.groom} & ${d.bride}`, W / 2, 1800, 64, SCRIPT, INK, 1, { blur: 0 });
+    pt(c, `${d.groom} & ${d.bride}`, W / 2, 1800, 64, SCRIPT, INK, 1, { blur: 0, maxW: 680 });
   }
 }

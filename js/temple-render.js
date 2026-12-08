@@ -134,6 +134,17 @@ function sideBells(c, t, a = 1, len = 760) {
   tSwing(c, im, W - 110, -40, 150, Math.sin(t * 2.1 + 1.3) * .07, a);
 }
 
+// event name inside an arch card: one line if it fits, otherwise two balanced lines
+function cardName(c, name, x, y, maxW, a) {
+  c.font = `70px ${T_SCRIPT}`;
+  if (c.measureText(name).width <= maxW) return tText(c, name, x, y, 70, T_SCRIPT, "gold2", a, { maxW, blur: 0 });
+  const w = name.split(/\s+/); let best = 1, diff = 1e9;
+  for (let i = 1; i < w.length; i++) { const d = Math.abs(c.measureText(w.slice(0, i).join(" ")).width - c.measureText(w.slice(i).join(" ")).width); if (d < diff) { diff = d; best = i; } }
+  if (w.length < 2) return tText(c, name, x, y, 70, T_SCRIPT, "gold2", a, { maxW, blur: 0 });
+  tText(c, w.slice(0, best).join(" "), x, y - 34, 56, T_SCRIPT, "gold2", a, { maxW, blur: 0 });
+  tText(c, w.slice(best).join(" "), x, y + 30, 56, T_SCRIPT, "gold2", a, { maxW, blur: 0 });
+}
+
 // ---------- VIDEO ----------
 function drawTempleVideo(c, d, t) {
   const evs = (d.events || []).filter(e => e.name).slice(0, 5);
@@ -179,9 +190,9 @@ function drawTempleVideo(c, d, t) {
     tSwing(c, TEMPLE.jasmine, W - 70, -200 + li * 140, 110, Math.sin(t * 1.8 + 1) * .05);
     const out = 1 - clamp((t - 9.7) / .5);
     tText(c, "SHUBH VIVAH", W / 2, H * .695, 34, "'Cinzel', serif", T_CREAM, stag(t, 5.6, 0) * out, { spacing: 14 });
-    tText(c, d.groom, W / 2, H * .765, 150, T_SCRIPT, "gold2", stag(t, 5.6, 1) * out, { shadow: "rgba(0,0,0,.6)" });
+    tText(c, d.groom, W / 2, H * .765, 150, T_SCRIPT, "gold2", stag(t, 5.6, 1) * out, { shadow: "rgba(0,0,0,.6)", maxW: 760 });
     tText(c, "weds", W / 2, H * .83, 50, "'Cormorant Garamond', serif", T_CREAM, stag(t, 5.6, 2) * out, { italic: true });
-    tText(c, d.bride, W / 2, H * .895, 150, T_SCRIPT, "gold2", stag(t, 5.6, 3) * out, { shadow: "rgba(0,0,0,.6)" });
+    tText(c, d.bride, W / 2, H * .895, 150, T_SCRIPT, "gold2", stag(t, 5.6, 3) * out, { shadow: "rgba(0,0,0,.6)", maxW: 760 });
     tPetals(c, t, 26, .8);
     if (t > 9.7) { c.fillStyle = `rgba(44,5,12,${clamp((t - 9.7) / .5)})`; c.fillRect(0, 0, W, H); }
     return;
@@ -197,14 +208,14 @@ function drawTempleVideo(c, d, t) {
       tText(c, d.blessing, W / 2, 780, 42, "'Tiro Devanagari Hindi', serif", "gold2", stag(t, 10.8, 0) * a);
       tOrn(c, 840, stag(t, 10.8, 0) * a);
       wrapPt(c, d.family, W / 2, 920, 38, "'Cormorant Garamond', serif", T_MUTED, stag(t, 11.1, 0) * a, 50, 780, { italic: true });
-      tText(c, d.groom, W / 2, 1110, 128, T_SCRIPT, "gold2", stag(t, 11.6, 0) * a);
+      tText(c, d.groom, W / 2, 1110, 128, T_SCRIPT, "gold2", stag(t, 11.6, 0) * a, { maxW: 600 });
       tText(c, "with", W / 2, 1200, 44, "'Cormorant Garamond', serif", T_CREAM, stag(t, 11.6, 1) * a, { italic: true });
-      tText(c, d.bride, W / 2, 1290, 128, T_SCRIPT, "gold2", stag(t, 11.6, 2) * a);
+      tText(c, d.bride, W / 2, 1290, 128, T_SCRIPT, "gold2", stag(t, 11.6, 2) * a, { maxW: 600 });
       tOrn(c, 1390, stag(t, 12.6, 0) * a);
-      tText(c, fmtDate(d.date).toUpperCase(), W / 2, 1470, 38, "'Cinzel', serif", T_CREAM, stag(t, 12.8, 0) * a, { spacing: 5, maxW: 820 });
+      tText(c, fmtDate(d.date).toUpperCase(), W / 2, 1470, 38, "'Cinzel', serif", T_CREAM, stag(t, 12.8, 0) * a, { spacing: 5, maxW: 600 });
       tText(c, fmtTime(d.time), W / 2, 1530, 36, "'Cormorant Garamond', serif", T_MUTED, stag(t, 12.9, 0) * a, { italic: true });
-      tText(c, d.venue, W / 2, 1625, 80, T_SCRIPT, "gold2", stag(t, 13.1, 0) * a);
-      tText(c, d.city, W / 2, 1700, 36, "'Cormorant Garamond', serif", T_MUTED, stag(t, 13.2, 0) * a, { italic: true });
+      tText(c, d.venue, W / 2, 1625, 80, T_SCRIPT, "gold2", stag(t, 13.1, 0) * a, { maxW: 600 });
+      tText(c, d.city, W / 2, 1700, 36, "'Cormorant Garamond', serif", T_MUTED, stag(t, 13.2, 0) * a, { italic: true, maxW: 600 });
       // brass lamps flanking with flicker
       const la = stag(t, 11.0, 0) * a, fl = .55 + .2 * Math.sin(t * 13) + .1 * Math.sin(t * 7.3);
       if (TEMPLE.lamp) {
@@ -226,7 +237,7 @@ function drawTempleVideo(c, d, t) {
         c.save(); c.translate(x + cw / 2, y + ch); c.scale(.9 + .1 * ea, .9 + .1 * ea); c.translate(-(x + cw / 2), -(y + ch));
         archCard(c, x, y, cw, ch, ea);
         tText(c, ["I", "II", "III", "IV", "V"][i], x + cw / 2, y + cw * .3, 26, "'Cinzel', serif", T_GOLD, ea, { spacing: 6, blur: 0 });
-        tText(c, e.name, x + cw / 2, y + ch * .55, 70, T_SCRIPT, "gold2", ea, { maxW: cw - 60, blur: 0 });
+        cardName(c, e.name, x + cw / 2, y + ch * .55, cw - 70, ea);
         tText(c, fmtDate(e.date, { weekday: "short", day: "numeric", month: "short" }).toUpperCase(), x + cw / 2, y + ch * .72, 24, "'Cinzel', serif", T_CREAM, ea, { spacing: 3, maxW: cw - 70, blur: 0 });
         tText(c, [fmtTime(e.time).replace(" onwards", ""), e.place].filter(Boolean).join(" · "), x + cw / 2, y + ch * .83, 28, "'Cormorant Garamond', serif", T_MUTED, ea, { italic: true, maxW: cw - 70, blur: 0 });
         c.restore();
@@ -243,9 +254,11 @@ function drawTempleVideo(c, d, t) {
   tSway(c, TEMPLE.bananaL, -90, H + 40, 420, Math.sin(t * 1.1) * .025);
   tSway(c, TEMPLE.bananaR, W - 330, H + 40, 420, -Math.sin(t * 1.1 + .7) * .025);
   tText(c, "WITH LOVE & BLESSINGS", W / 2, H * .36, 32, "'Cinzel', serif", T_CREAM, stag(t, 19.6, 0), { spacing: 10 });
-  tText(c, `${d.groom} & ${d.bride}`, W / 2, H * .45, 130, T_SCRIPT, "gold2", stag(t, 19.6, 1), { shadow: "rgba(0,0,0,.6)" });
-  tText(c, fmtDate(d.date, { day: "numeric", month: "long", year: "numeric" }), W / 2, H * .53, 46, "'Cormorant Garamond', serif", T_CREAM, stag(t, 19.6, 2), { italic: true });
-  if (d.phone) tText(c, "RSVP  " + d.phone, W / 2, H * .59, 36, "'Cormorant Garamond', serif", T_CREAM, stag(t, 19.6, 3));
+  tText(c, d.groom, W / 2, H * .43, 124, T_SCRIPT, "gold2", stag(t, 19.6, 1), { shadow: "rgba(0,0,0,.6)", maxW: 760 });
+  tText(c, "&", W / 2, H * .485, 54, "'Cormorant Garamond', serif", T_CREAM, stag(t, 19.6, 1), { italic: true });
+  tText(c, d.bride, W / 2, H * .54, 124, T_SCRIPT, "gold2", stag(t, 19.6, 2), { shadow: "rgba(0,0,0,.6)", maxW: 760 });
+  tText(c, fmtDate(d.date, { day: "numeric", month: "long", year: "numeric" }), W / 2, H * .605, 46, "'Cormorant Garamond', serif", T_CREAM, stag(t, 19.6, 3), { italic: true });
+  if (d.phone) tText(c, "RSVP  " + d.phone, W / 2, H * .65, 36, "'Cormorant Garamond', serif", T_CREAM, stag(t, 19.6, 3));
   tPetals(c, t, 40);
 }
 
@@ -255,8 +268,8 @@ function drawTemplePdf(c, d, page) {
   templeBg(c);
   if (page === 1) {
     tImg(c, TEMPLE.gopuram, (W - 700) / 2, 90, 700);
-    tSway(c, TEMPLE.bananaL, -40, H - 50, 300, 0, false, .95);
-    tSway(c, TEMPLE.bananaR, W - 260, H - 50, 300, 0, false, .95);
+    tSway(c, TEMPLE.bananaL, -30, H - 50, 220, 0, false, .95);
+    tSway(c, TEMPLE.bananaR, W - 190, H - 50, 220, 0, false, .95);
     tSwing(c, TEMPLE.bells, 120, 50, 120, 0); tSwing(c, TEMPLE.bells, W - 120, 50, 120, 0);
     tText(c, d.blessing, W / 2, 680, 40, "'Tiro Devanagari Hindi', serif", "gold2", 1, o);
     tOrn(c, 740);
@@ -264,13 +277,14 @@ function drawTemplePdf(c, d, page) {
     let y = 820 + n * 48 + 20;
     const m = wrapPt(c, d.invite, W / 2, y, 34, "'Cormorant Garamond', serif", T_CREAM, 1, 46, 740, o);
     y += m * 46 + 110;
-    tText(c, d.groom, W / 2, y, 140, T_SCRIPT, "gold2", 1, o);
+    const o2 = { blur: 0, maxW: 640 };
+    tText(c, d.groom, W / 2, y, 140, T_SCRIPT, "gold2", 1, o2);
     tText(c, "weds", W / 2, y + 100, 42, "'Cormorant Garamond', serif", T_CREAM, 1, { italic: true, blur: 0 });
-    tText(c, d.bride, W / 2, y + 200, 140, T_SCRIPT, "gold2", 1, o);
+    tText(c, d.bride, W / 2, y + 200, 140, T_SCRIPT, "gold2", 1, o2);
     y += 320; tOrn(c, y);
-    tText(c, fmtDate(d.date).toUpperCase(), W / 2, y + 75, 36, "'Cinzel', serif", T_CREAM, 1, { spacing: 4, blur: 0, maxW: 760 });
+    tText(c, fmtDate(d.date).toUpperCase(), W / 2, y + 75, 36, "'Cinzel', serif", T_CREAM, 1, { spacing: 4, blur: 0, maxW: 640 });
     tText(c, fmtTime(d.time), W / 2, y + 130, 36, "'Cormorant Garamond', serif", T_MUTED, 1, { italic: true, blur: 0 });
-    tText(c, d.venue, W / 2, y + 225, 78, T_SCRIPT, "gold2", 1, { blur: 0, maxW: 700 });
+    tText(c, d.venue, W / 2, y + 225, 78, T_SCRIPT, "gold2", 1, { blur: 0, maxW: 620 });
     tText(c, d.city, W / 2, y + 295, 36, "'Cormorant Garamond', serif", T_MUTED, 1, { italic: true, blur: 0 });
   } else {
     // arched painting window
@@ -287,6 +301,6 @@ function drawTemplePdf(c, d, page) {
       tText(c, e.name, W / 2, y, 66, T_SCRIPT, "gold2", 1, o);
       tText(c, evLine(e), W / 2, y + 55, 30, "'Cormorant Garamond', serif", T_MUTED, 1, { italic: true, blur: 0, maxW: 840 });
     });
-    tText(c, `${d.groom} & ${d.bride}`, W / 2, 1800, 60, T_SCRIPT, "gold2", 1, o);
+    tText(c, `${d.groom} & ${d.bride}`, W / 2, 1800, 60, T_SCRIPT, "gold2", 1, { blur: 0, maxW: 700 });
   }
 }

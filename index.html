@@ -23,7 +23,7 @@
     <div class="ctas"><a class="btn btn-p" href="#designs">See designs →</a><a class="btn btn-o" href="customize.html?theme=pearl">Try the editor</a></div>
     <div class="chips"><div class="chip"><b>RSVP in one tap</b>Guests reply from the invite</div><div class="chip"><b>Instant delivery</b>Edit & download yourself</div></div>
   </div>
-  <div class="phone"><iframe id="heroDemo" title="Live invite demo" loading="lazy"></iframe></div>
+  <div class="phone"><iframe id="heroDemo" title="Live invite demo"></iframe></div>
 </div></section>
 
 <section><div class="wrap">
@@ -96,7 +96,12 @@
 document.querySelectorAll('.brand').forEach(e => e.textContent = STORE.name);
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.querySelectorAll('.wa-link').forEach(a => a.href = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(a.dataset.msg)}`);
-document.getElementById('heroDemo').src = 'pearl.html#' + encodeData({ ...SAMPLE, theme: 'pearl' });
+// hero phone: a real 390px-wide phone screen scaled into the frame, auto-playing the premium designs in turn
+const demo = document.getElementById('heroDemo'), demos = ['pearl', 'mandir']; let demoI = 0;
+function fitDemo() { const w = demo.parentElement.clientWidth, k = w / 390; demo.style.transform = `scale(${k})`; demo.style.height = (demo.parentElement.clientHeight / k) + 'px'; }
+function playDemo() { const th = THEMES[demos[demoI]]; demo.src = `${th.page}?autoplay=1#` + encodeData({ ...SAMPLE, theme: th.id }); }
+addEventListener('resize', fitDemo); fitDemo(); playDemo();
+addEventListener('message', e => { if (e.source === demo.contentWindow && e.data && e.data.type === 'demo-done') { demoI = (demoI + 1) % demos.length; playDemo(); } });
 
 const LABEL = { website: 'Website', video: 'Video', pdf: 'PDF', combo: 'Combo' };
 let filter = 'all';

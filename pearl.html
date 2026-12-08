@@ -60,7 +60,7 @@ body.locked{overflow:hidden;height:100vh}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ===== Paper sections ===== */
-.paper{position:relative;background:url(assets/pearl-paper.jpg) center top/100% auto repeat-y;padding:90px 64px;text-align:center}
+.paper{position:relative;background:url(assets/pearl-paper.jpg) center top/100% auto repeat-y;padding:90px clamp(18px,8vw,64px);text-align:center}
 .sec{padding:40px 0}
 .orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px auto;color:var(--gold)}
 .orn:before,.orn:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
@@ -76,22 +76,22 @@ p{font-size:20px}
 .rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}.rv.d4{transition-delay:.6s}
 
 /* scratch cards */
-.scratch{display:flex;gap:12px;justify-content:center;margin-top:20px}
-.sc{position:relative;width:96px;height:120px;border-radius:14px;background:#fffaf0;border:1px solid rgba(180,138,60,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(120,90,40,.12);overflow:hidden}
-.sc b{font:600 40px 'Cormorant Garamond';color:var(--ink);line-height:1}
+.scratch{display:flex;gap:clamp(6px,2.5vw,12px);justify-content:center;margin-top:20px}
+.sc{position:relative;flex:0 1 96px;min-width:0;height:120px;border-radius:14px;background:#fffaf0;border:1px solid rgba(180,138,60,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(120,90,40,.12);overflow:hidden}
+.sc b{font:600 clamp(26px,9vw,40px) 'Cormorant Garamond';color:var(--ink);line-height:1}
 .sc small{font:11px 'Cinzel';letter-spacing:.2em;color:var(--gold);margin-top:6px}
 .sc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s}
 .sc canvas.done{opacity:0;pointer-events:none}
 .hint{font:italic 15px 'Cormorant Garamond';color:#9a8668;margin-top:10px}
 
 /* event arches */
-.ev{position:relative;margin:26px auto;padding:46px 26px 30px;max-width:330px;background:rgba(255,252,245,.88);border:1px solid rgba(180,138,60,.55);border-radius:170px 170px 18px 18px;box-shadow:0 14px 40px rgba(120,90,40,.12)}
+.ev{position:relative;margin:26px auto;padding:46px clamp(14px,5vw,26px) 30px;max-width:330px;background:rgba(255,252,245,.88);border:1px solid rgba(180,138,60,.55);border-radius:170px 170px 18px 18px;box-shadow:0 14px 40px rgba(120,90,40,.12)}
 .ev:before{content:"";position:absolute;inset:7px;border:1px solid rgba(180,138,60,.3);border-radius:162px 162px 12px 12px;pointer-events:none}
-.ev .n{font-size:42px;line-height:1.1}
+.ev .n{font-size:clamp(34px,10vw,42px);line-height:1.1}
 .ev .d{font:600 13px 'Cinzel';letter-spacing:.18em;color:var(--gold);margin-top:8px}
 
-.cd{display:flex;gap:10px;justify-content:center;margin-top:16px}
-.cd div{width:74px;padding:12px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.cd{display:flex;gap:clamp(5px,2vw,10px);justify-content:center;margin-top:16px}
+.cd div{flex:0 1 74px;min-width:0;padding:12px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
 .cd b{display:block;font:300 36px 'Cormorant Garamond';color:var(--ink)}
 .cd span{font:10px 'Cinzel';letter-spacing:.2em;color:var(--gold)}
 .btn{display:inline-block;margin-top:18px;padding:13px 30px;border-radius:999px;background:linear-gradient(100deg,#9a7330,#d9b866,#9a7330);color:#fff;font:600 12.5px 'Cinzel';letter-spacing:.2em;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(154,115,48,.35)}
@@ -155,7 +155,7 @@ function build() {
     </div>
 
     <div class="sec">
-      <div class="script big rv" style="font-size:54px">The Date</div>
+      <div class="script big rv" style="font-size:clamp(36px,12.5vw,54px)">The Date</div>
       <div class="caps rv" style="letter-spacing:.16em">✦ Scratch to reveal ✦</div>
       <div class="scratch rv d1">
         <div class="sc"><b>${dt.getDate()}</b><small>DAY</small><canvas></canvas></div>
@@ -166,7 +166,7 @@ function build() {
     </div>
 
     <div class="sec">
-      <div class="script big rv" style="font-size:54px">Wedding Timeline</div>
+      <div class="script big rv" style="font-size:clamp(36px,12.5vw,54px)">Wedding Timeline</div>
       <div class="caps rv">Mark your calendars</div>
       ${evs.map((e, i) => `<div class="ev rv"><div class="caps" style="letter-spacing:.3em">${['I', 'II', 'III', 'IV', 'V', 'VI'][i]}</div>
         <div class="script n gold">${esc(e.name)}</div>
@@ -174,23 +174,23 @@ function build() {
         <p class="muted" style="font-size:18px">${esc(fmtTime(e.time))}${e.place ? '<br>' + esc(e.place) : ''}</p></div>`).join('')}
     </div>
 
-    ${D.story ? `<div class="sec"><div class="script big rv" style="font-size:52px">Dear Family &amp; Friends</div><div class="orn rv">✦</div><p class="muted rv">${esc(D.story)}</p></div>` : ''}
+    ${D.story ? `<div class="sec"><div class="script big rv" style="font-size:clamp(36px,12.5vw,52px)">Dear Family &amp; Friends</div><div class="orn rv">✦</div><p class="muted rv">${esc(D.story)}</p></div>` : ''}
 
     <div class="sec">
       <div class="caps rv">The venue</div>
-      <div class="script big gold rv d1" style="font-size:54px">${esc(D.venue)}</div>
+      <div class="script big gold rv d1" style="font-size:clamp(36px,12.5vw,54px)">${esc(D.venue)}</div>
       <p class="muted rv d2">${esc(D.city)}</p>
       <a class="btn rv d3" href="${esc(mapQ)}" target="_blank" rel="noopener">View on map</a>
     </div>
 
     <div class="sec">
-      <div class="script big rv" style="font-size:52px">Counting down</div>
+      <div class="script big rv" style="font-size:clamp(36px,12.5vw,52px)">Counting down</div>
       <div class="cd rv d1" id="cd"></div>
     </div>
 
     <div class="sec">
       <div class="caps rv">Kindly respond</div>
-      <div class="script big rv d1" style="font-size:52px">RSVP</div>
+      <div class="script big rv d1" style="font-size:clamp(36px,12.5vw,52px)">RSVP</div>
       <form id="rsvp" class="rv d2">
         <input name="n" placeholder="Your name" required>
         <select name="e"><option>All events</option>${evs.map(e => `<option>${esc(e.name)}</option>`).join('')}</select>
@@ -281,12 +281,13 @@ function rs() { dc.width = innerWidth; dc.height = innerHeight; } addEventListen
 // envelope opening + music
 let ac, playing = false;
 const envEl = document.getElementById('env'), mb = document.getElementById('music');
-function openEnv() {
+function openEnv(silent) {
   if (envEl.classList.contains('open')) return;
   envEl.classList.add('open');
   setTimeout(() => { document.body.classList.remove('locked'); document.querySelectorAll('.hero .rv').forEach(r => r.classList.add('in')); }, 1500);
   setTimeout(() => envEl.classList.add('gone'), 2100);
   setTimeout(() => envEl.remove(), 3200);
+  if (silent === true) return;
   try {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     const g = ac.createGain(); g.gain.value = .7; g.connect(ac.destination);
@@ -304,6 +305,33 @@ addEventListener('message', e => {
 { const m = document.getElementById('mono'); if (m) m.textContent = initials(D).replace('&', ' & '); }
 let built = false; const once = () => { if (!built) { built = true; build(); } };
 document.fonts.ready.then(once); setTimeout(once, 1500);
+
+// ---- autoplay demo (used by the store's hero phone): opens itself, reveals the date, scrolls through ----
+if (qs.get('autoplay') === '1') {
+  let stopAuto = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => stopAuto = true, { passive: true }));
+  setTimeout(() => openEnv(true), 1800);
+  const autoReveal = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; autoReveal.unobserve(e.target);
+    setTimeout(() => { e.target.classList.add('done'); confetti(e.target); }, 700 + 350 * [...document.querySelectorAll('.sc canvas')].indexOf(e.target));
+  }), { threshold: .9 });
+  const watchCards = () => document.querySelectorAll('.sc canvas').forEach(cv => autoReveal.observe(cv));
+  setTimeout(watchCards, 2500);
+  setTimeout(() => {
+    let last = performance.now(), pause = 0;
+    (function step(now) {
+      if (stopAuto) return;
+      const dt = Math.min(64, now - last); last = now;
+      if (pause > 0) pause -= dt; else scrollBy(0, dt * .07);
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        setTimeout(() => parent.postMessage({ type: 'demo-done' }, '*'), 3000); return;
+      }
+      const sc = document.querySelector('.scratch');
+      if (sc && !sc.dataset.paused) { const r = sc.getBoundingClientRect(); if (r.top < innerHeight * .55) { sc.dataset.paused = 1; pause = 2600; } }
+      requestAnimationFrame(step);
+    })(last);
+  }, 6200);
+}
 </script>
 </body>
 </html>
